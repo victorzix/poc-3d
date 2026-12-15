@@ -6,15 +6,20 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "scrape:suvinil": "node scripts/scrape-suvinil.mjs"
   },
   "dependencies": {
+    "@langchain/aws": "^1.5.5",
+    "@langchain/core": "^1.5.5",
+    "@langchain/google-genai": "^2.3.10",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "^0.187.0",
+    "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
@@ -25,6 +30,7 @@
     "@types/three": "^0.187.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "playwright": "^1.66.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

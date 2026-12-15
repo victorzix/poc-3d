@@ -1,0 +1,200 @@
+{
+  "marca": "Suvinil",
+  "familia": "Neutros Avermelhados",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Adamascado-claro",
+      "codigo": "B405",
+      "hex": "#c7c2c1",
+      "rgb": [199, 194, 193]
+    },
+    {
+      "nome": "Águia",
+      "codigo": "D149",
+      "hex": "#b8b2b3",
+      "rgb": [184, 178, 179]
+    },
+    {
+      "nome": "Amor Platônico",
+      "codigo": "B408",
+      "hex": "#c4b3b3",
+      "rgb": [196, 179, 179]
+    },
+    {
+      "nome": "Âncora",
+      "codigo": "N525",
+      "hex": "#6f6666",
+      "rgb": [111, 102, 102]
+    },
+    {
+      "nome": "Arco e Flecha",
+      "codigo": "D365",
+      "hex": "#a89797",
+      "rgb": [168, 151, 151]
+    },
+    {
+      "nome": "Boas Lembranças",
+      "codigo": "A551",
+      "hex": "#eee8e9",
+      "rgb": [238, 232, 233]
+    },
+    {
+      "nome": "Boneca de Pano",
+      "codigo": "B407",
+      "hex": "#d3c4c2",
+      "rgb": [211, 196, 194]
+    },
+    {
+      "nome": "Branco Alasca",
+      "codigo": "N523",
+      "hex": "#e7e4e4",
+      "rgb": [231, 228, 228]
+    },
+    {
+      "nome": "Cinza-espacial",
+      "codigo": "D370",
+      "hex": "#8c8988",
+      "rgb": [140, 137, 136]
+    },
+    {
+      "nome": "Colcha de cama",
+      "codigo": "N654",
+      "hex": "#d9d1d5",
+      "rgb": [217, 209, 213]
+    },
+    {
+      "nome": "Crochê da Vovó",
+      "codigo": "E522",
+      "hex": "#e8e1e3",
+      "rgb": [232, 225, 227]
+    },
+    {
+      "nome": "Delicadeza",
+      "codigo": "A501",
+      "hex": "#eee7e9",
+      "rgb": [238, 231, 233]
+    },
+    {
+      "nome": "Estrada deserta",
+      "codigo": "N697",
+      "hex": "#857d7c",
+      "rgb": [133, 125, 124]
+    },
+    {
+      "nome": "Feitiço Inocente",
+      "codigo": "F026",
+      "hex": "#e2ddde",
+      "rgb": [226, 221, 222]
+    },
+    {
+      "nome": "Gaita",
+      "codigo": "E406",
+      "hex": "#7c7074",
+      "rgb": [124, 112, 116]
+    },
+    {
+      "nome": "Hippie Chique",
+      "codigo": "V151",
+      "hex": "#d6cece",
+      "rgb": [214, 206, 206]
+    },
+    {
+      "nome": "Jangada",
+      "codigo": "C364",
+      "hex": "#b3a5a3",
+      "rgb": [179, 165, 163]
+    },
+    {
+      "nome": "Jogo de Cartas",
+      "codigo": "C366",
+      "hex": "#ccc8c7",
+      "rgb": [204, 200, 199]
+    },
+    {
+      "nome": "Lenço de Bolso",
+      "codigo": "C523",
+      "hex": "#eae8e7",
+      "rgb": [234, 232, 231]
+    },
+    {
+      "nome": "Marrom Sussuro",
+      "codigo": "B364",
+      "hex": "#c8bebe",
+      "rgb": [200, 190, 190]
+    },
+    {
+      "nome": "Microfone",
+      "codigo": "N524",
+      "hex": "#7d7a7a",
+      "rgb": [125, 122, 122]
+    },
+    {
+      "nome": "Noite de Gala",
+      "codigo": "R177",
+      "hex": "#6d5b5c",
+      "rgb": [109, 91, 92]
+    },
+    {
+      "nome": "Pedra do amor",
+      "codigo": "N652",
+      "hex": "#dad3d2",
+      "rgb": [218, 211, 210]
+    },
+    {
+      "nome": "Pétala",
+      "codigo": "P501",
+      "hex": "#eee7e9",
+      "rgb": [238, 231, 233]
+    },
+    {
+      "nome": "Sapatilha de bailarina",
+      "codigo": "N653",
+      "hex": "#dbd3d4",
+      "rgb": [219, 211, 212]
+    },
+    {
+      "nome": "Silêncio das Águas",
+      "codigo": "B523",
+      "hex": "#edeaeb",
+      "rgb": [237, 234, 235]
+    },
+    {
+      "nome": "Suéter",
+      "codigo": "C406",
+      "hex": "#9d9497",
+      "rgb": [157, 148, 151]
+    },
+    {
+      "nome": "Tarde Chuvosa",
+      "codigo": "N526",
+      "hex": "#676262",
+      "rgb": [103, 98, 98]
+    },
+    {
+      "nome": "Tarde Misteriosa",
+      "codigo": "R522",
+      "hex": "#dfdada",
+      "rgb": [223, 218, 218]
+    },
+    {
+      "nome": "Toque de Porcelana",
+      "codigo": "A523",
+      "hex": "#ebeaeb",
+      "rgb": [235, 234, 235]
+    },
+    {
+      "nome": "Uva do Cerrado",
+      "codigo": "N528",
+      "hex": "#878084",
+      "rgb": [135, 128, 132]
+    },
+    {
+      "nome": "Veludo Cristal",
+      "codigo": "N657",
+      "hex": "#c8c0c4",
+      "rgb": [200, 192, 196]
+    }
+  ]
+}

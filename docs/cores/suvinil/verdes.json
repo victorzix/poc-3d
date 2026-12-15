@@ -1,0 +1,1676 @@
+{
+  "marca": "Suvinil",
+  "familia": "Verdes",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Abacate com Leite",
+      "codigo": "N868",
+      "hex": "#707b2f",
+      "rgb": [112, 123, 47]
+    },
+    {
+      "nome": "Abobrinha",
+      "codigo": "N829",
+      "hex": "#98bb98",
+      "rgb": [152, 187, 152]
+    },
+    {
+      "nome": "Acampamento na Selva",
+      "codigo": "R644",
+      "hex": "#2d4c3b",
+      "rgb": [45, 76, 59]
+    },
+    {
+      "nome": "Ágata Verde",
+      "codigo": "D315",
+      "hex": "#72a88b",
+      "rgb": [114, 168, 139]
+    },
+    {
+      "nome": "Agave",
+      "codigo": "E316",
+      "hex": "#709a88",
+      "rgb": [112, 154, 136]
+    },
+    {
+      "nome": "Água com Gás",
+      "codigo": "P206",
+      "hex": "#e1ebe4",
+      "rgb": [225, 235, 228]
+    },
+    {
+      "nome": "Água de Degelo",
+      "codigo": "A064",
+      "hex": "#c8e0d9",
+      "rgb": [200, 224, 217]
+    },
+    {
+      "nome": "Água Profunda",
+      "codigo": "R648",
+      "hex": "#005747",
+      "rgb": [0, 87, 71]
+    },
+    {
+      "nome": "Água Termal",
+      "codigo": "N732",
+      "hex": "#c2d2d6",
+      "rgb": [194, 210, 214]
+    },
+    {
+      "nome": "Água-viva",
+      "codigo": "A318",
+      "hex": "#d5eee4",
+      "rgb": [213, 238, 228]
+    },
+    {
+      "nome": "Águas de Maragogi",
+      "codigo": "N786",
+      "hex": "#daf3ea",
+      "rgb": [218, 243, 234]
+    },
+    {
+      "nome": "Alecrim Dourado",
+      "codigo": "N865",
+      "hex": "#829173",
+      "rgb": [130, 145, 115]
+    },
+    {
+      "nome": "Alecrim Mediterrâneo",
+      "codigo": "R621",
+      "hex": "#95af29",
+      "rgb": [149, 175, 41]
+    },
+    {
+      "nome": "Alecrim pimenta",
+      "codigo": "N846",
+      "hex": "#93a991",
+      "rgb": [147, 169, 145]
+    },
+    {
+      "nome": "Alga Japonesa",
+      "codigo": "N565",
+      "hex": "#525951",
+      "rgb": [82, 89, 81]
+    },
+    {
+      "nome": "Alho Poró",
+      "codigo": "N821",
+      "hex": "#b8cac1",
+      "rgb": [184, 202, 193]
+    },
+    {
+      "nome": "Alto da Colina",
+      "codigo": "D057",
+      "hex": "#abc19e",
+      "rgb": [171, 193, 158]
+    },
+    {
+      "nome": "Alto-mar",
+      "codigo": "D062",
+      "hex": "#80cab6",
+      "rgb": [128, 202, 182]
+    },
+    {
+      "nome": "Amazonita",
+      "codigo": "R062",
+      "hex": "#007564",
+      "rgb": [0, 117, 100]
+    },
+    {
+      "nome": "Anel de Jade",
+      "codigo": "R631",
+      "hex": "#00977f",
+      "rgb": [0, 151, 127]
+    },
+    {
+      "nome": "Apanhador de Sonhos",
+      "codigo": "N767",
+      "hex": "#5c9a95",
+      "rgb": [92, 154, 149]
+    },
+    {
+      "nome": "Aroma Refrescante",
+      "codigo": "N802",
+      "hex": "#c7e0c3",
+      "rgb": [199, 224, 195]
+    },
+    {
+      "nome": "Árvore da Felicidade",
+      "codigo": "R317",
+      "hex": "#006552",
+      "rgb": [0, 101, 82]
+    },
+    {
+      "nome": "Asa de Borboleta",
+      "codigo": "N851",
+      "hex": "#5f9980",
+      "rgb": [95, 153, 128]
+    },
+    {
+      "nome": "Atmosfera",
+      "codigo": "F043",
+      "hex": "#e6eddf",
+      "rgb": [230, 237, 223]
+    },
+    {
+      "nome": "Aventura",
+      "codigo": "D394",
+      "hex": "#96abae",
+      "rgb": [150, 171, 174]
+    },
+    {
+      "nome": "Azul-mineral",
+      "codigo": "E329",
+      "hex": "#688f95",
+      "rgb": [104, 143, 149]
+    },
+    {
+      "nome": "Babosa",
+      "codigo": "E056",
+      "hex": "#98a68b",
+      "rgb": [152, 166, 139]
+    },
+    {
+      "nome": "Bala de Menta",
+      "codigo": "P514",
+      "hex": "#e5f0df",
+      "rgb": [229, 240, 223]
+    },
+    {
+      "nome": "Balanço na Rede",
+      "codigo": "N855",
+      "hex": "#96a159",
+      "rgb": [150, 161, 89]
+    },
+    {
+      "nome": "Balão de Festa",
+      "codigo": "N791",
+      "hex": "#bce8a8",
+      "rgb": [188, 232, 168]
+    },
+    {
+      "nome": "Bambu Amazônico",
+      "codigo": "B623",
+      "hex": "#b5d979",
+      "rgb": [181, 217, 121]
+    },
+    {
+      "nome": "Bambu da sorte",
+      "codigo": "N856",
+      "hex": "#578d5a",
+      "rgb": [87, 141, 90]
+    },
+    {
+      "nome": "Bambu japonês",
+      "codigo": "N805",
+      "hex": "#a8ce7a",
+      "rgb": [168, 206, 122]
+    },
+    {
+      "nome": "Barraca de Acampamento",
+      "codigo": "N872",
+      "hex": "#758275",
+      "rgb": [117, 130, 117]
+    },
+    {
+      "nome": "Batida de Limão",
+      "codigo": "E541",
+      "hex": "#dae9b1",
+      "rgb": [218, 233, 177]
+    },
+    {
+      "nome": "Bolinha de Gude",
+      "codigo": "C320",
+      "hex": "#93bfb8",
+      "rgb": [147, 191, 184]
+    },
+    {
+      "nome": "Borboleta de Jardim",
+      "codigo": "N725",
+      "hex": "#d4e3e0",
+      "rgb": [212, 227, 224]
+    },
+    {
+      "nome": "Bosque Encantado",
+      "codigo": "P314",
+      "hex": "#0caf81",
+      "rgb": [12, 175, 129]
+    },
+    {
+      "nome": "Branco Austral",
+      "codigo": "C394",
+      "hex": "#abc0c2",
+      "rgb": [171, 192, 194]
+    },
+    {
+      "nome": "Brilho da Esmeralda",
+      "codigo": "R623",
+      "hex": "#5d883c",
+      "rgb": [93, 136, 60]
+    },
+    {
+      "nome": "Brinco de Pedra",
+      "codigo": "P630",
+      "hex": "#009e77",
+      "rgb": [0, 158, 119]
+    },
+    {
+      "nome": "Brisa da Montanha",
+      "codigo": "D060",
+      "hex": "#a5cbc7",
+      "rgb": [165, 203, 199]
+    },
+    {
+      "nome": "Cacto Americano",
+      "codigo": "E637",
+      "hex": "#96ad4d",
+      "rgb": [150, 173, 77]
+    },
+    {
+      "nome": "Cacto Seco",
+      "codigo": "N869",
+      "hex": "#71817a",
+      "rgb": [113, 129, 122]
+    },
+    {
+      "nome": "Caipirinha de Limão",
+      "codigo": "N822",
+      "hex": "#b9c7bb",
+      "rgb": [185, 199, 187]
+    },
+    {
+      "nome": "Calmaria",
+      "codigo": "B543",
+      "hex": "#c8e9e7",
+      "rgb": [200, 233, 231]
+    },
+    {
+      "nome": "Camaleão",
+      "codigo": "C063",
+      "hex": "#74cec2",
+      "rgb": [116, 206, 194]
+    },
+    {
+      "nome": "Caminho Verde",
+      "codigo": "N894",
+      "hex": "#2e452e",
+      "rgb": [46, 69, 46]
+    },
+    {
+      "nome": "Campo de Golfe",
+      "codigo": "R063",
+      "hex": "#008682",
+      "rgb": [0, 134, 130]
+    },
+    {
+      "nome": "Camuflagem",
+      "codigo": "P060",
+      "hex": "#477a75",
+      "rgb": [71, 122, 117]
+    },
+    {
+      "nome": "Cashmere",
+      "codigo": "N053",
+      "hex": "#9faf96",
+      "rgb": [159, 175, 150]
+    },
+    {
+      "nome": "Casualidade",
+      "codigo": "N810",
+      "hex": "#c4d3bc",
+      "rgb": [196, 211, 188]
+    },
+    {
+      "nome": "Cavalinha",
+      "codigo": "E315",
+      "hex": "#559e78",
+      "rgb": [85, 158, 120]
+    },
+    {
+      "nome": "Cerca-viva",
+      "codigo": "C064",
+      "hex": "#94bebe",
+      "rgb": [148, 190, 190]
+    },
+    {
+      "nome": "Chá de Guaco",
+      "codigo": "N849",
+      "hex": "#84a783",
+      "rgb": [132, 167, 131]
+    },
+    {
+      "nome": "Chá de Menta",
+      "codigo": "A048",
+      "hex": "#d7e8d4",
+      "rgb": [215, 232, 212]
+    },
+    {
+      "nome": "Chá Gelado",
+      "codigo": "R514",
+      "hex": "#e3eee0",
+      "rgb": [227, 238, 224]
+    },
+    {
+      "nome": "Chá Refrescante",
+      "codigo": "P513",
+      "hex": "#eaefda",
+      "rgb": [234, 239, 218]
+    },
+    {
+      "nome": "Cheiro de Manjericão",
+      "codigo": "C625",
+      "hex": "#85cd7d",
+      "rgb": [133, 205, 125]
+    },
+    {
+      "nome": "Cidreira",
+      "codigo": "N847",
+      "hex": "#a7ae85",
+      "rgb": [167, 174, 133]
+    },
+    {
+      "nome": "Citronela do Campo",
+      "codigo": "N862",
+      "hex": "#808c25",
+      "rgb": [128, 140, 37]
+    },
+    {
+      "nome": "Coco-verde",
+      "codigo": "D058",
+      "hex": "#b8d4b4",
+      "rgb": [184, 212, 180]
+    },
+    {
+      "nome": "Coentro",
+      "codigo": "N832",
+      "hex": "#449248",
+      "rgb": [68, 146, 72]
+    },
+    {
+      "nome": "Colibri",
+      "codigo": "D312",
+      "hex": "#99cd94",
+      "rgb": [153, 205, 148]
+    },
+    {
+      "nome": "Colônia de Alecrim",
+      "codigo": "C306",
+      "hex": "#c2e2ad",
+      "rgb": [194, 226, 173]
+    },
+    {
+      "nome": "Contemplacão",
+      "codigo": "A767",
+      "hex": "#c0d0cf",
+      "rgb": [192, 208, 207]
+    },
+    {
+      "nome": "Costela de adão",
+      "codigo": "N833",
+      "hex": "#9baa41",
+      "rgb": [155, 170, 65]
+    },
+    {
+      "nome": "Creme de Menta",
+      "codigo": "D061",
+      "hex": "#84b1a3",
+      "rgb": [132, 177, 163]
+    },
+    {
+      "nome": "Dia Pensativo",
+      "codigo": "N809",
+      "hex": "#bed4c2",
+      "rgb": [190, 212, 194]
+    },
+    {
+      "nome": "Diamante Dresden",
+      "codigo": "P622",
+      "hex": "#8cbc3f",
+      "rgb": [140, 188, 63]
+    },
+    {
+      "nome": "Doce de Mamão",
+      "codigo": "R316",
+      "hex": "#33654a",
+      "rgb": [51, 101, 74]
+    },
+    {
+      "nome": "Drinque Refrescante",
+      "codigo": "B313",
+      "hex": "#caebcd",
+      "rgb": [202, 235, 205]
+    },
+    {
+      "nome": "Ecologia",
+      "codigo": "P059",
+      "hex": "#30906c",
+      "rgb": [48, 144, 108]
+    },
+    {
+      "nome": "Equilíbrio",
+      "codigo": "C062",
+      "hex": "#b0e1d2",
+      "rgb": [176, 225, 210]
+    },
+    {
+      "nome": "Equilíbrio Total",
+      "codigo": "C650",
+      "hex": "#4db4ae",
+      "rgb": [77, 180, 174]
+    },
+    {
+      "nome": "Erva cidreira",
+      "codigo": "N793",
+      "hex": "#7fcb7a",
+      "rgb": [127, 203, 122]
+    },
+    {
+      "nome": "Erva Melissa",
+      "codigo": "N850",
+      "hex": "#84a279",
+      "rgb": [132, 162, 121]
+    },
+    {
+      "nome": "Erva-mate",
+      "codigo": "E300",
+      "hex": "#9ba674",
+      "rgb": [155, 166, 116]
+    },
+    {
+      "nome": "Erva-príncipe",
+      "codigo": "D642",
+      "hex": "#8aa173",
+      "rgb": [138, 161, 115]
+    },
+    {
+      "nome": "Ervas Finas",
+      "codigo": "C051",
+      "hex": "#bcd3a4",
+      "rgb": [188, 211, 164]
+    },
+    {
+      "nome": "Ervilha Torta",
+      "codigo": "E307",
+      "hex": "#88b06e",
+      "rgb": [136, 176, 110]
+    },
+    {
+      "nome": "Esconderijo",
+      "codigo": "R388",
+      "hex": "#444d43",
+      "rgb": [68, 77, 67]
+    },
+    {
+      "nome": "Esmeralda Autêntica",
+      "codigo": "D650",
+      "hex": "#00a49b",
+      "rgb": [0, 164, 155]
+    },
+    {
+      "nome": "Esmeralda Cristalina",
+      "codigo": "N811",
+      "hex": "#cad3b4",
+      "rgb": [202, 211, 180]
+    },
+    {
+      "nome": "Esmeralda Intensa",
+      "codigo": "N755",
+      "hex": "#33a291",
+      "rgb": [51, 162, 145]
+    },
+    {
+      "nome": "Esperança",
+      "codigo": "B061",
+      "hex": "#d1e1d4",
+      "rgb": [209, 225, 212]
+    },
+    {
+      "nome": "Espinafre",
+      "codigo": "P055",
+      "hex": "#687c58",
+      "rgb": [104, 124, 88]
+    },
+    {
+      "nome": "Espumas de onda",
+      "codigo": "N714",
+      "hex": "#d8f0f0",
+      "rgb": [216, 240, 240]
+    },
+    {
+      "nome": "Estância",
+      "codigo": "E311",
+      "hex": "#7fb178",
+      "rgb": [127, 177, 120]
+    },
+    {
+      "nome": "Etéreo",
+      "codigo": "C519",
+      "hex": "#dee7e7",
+      "rgb": [222, 231, 231]
+    },
+    {
+      "nome": "Eternidade",
+      "codigo": "D016",
+      "hex": "#d6e3d7",
+      "rgb": [214, 227, 215]
+    },
+    {
+      "nome": "Eucalipto",
+      "codigo": "P058",
+      "hex": "#85a485",
+      "rgb": [133, 164, 133]
+    },
+    {
+      "nome": "Fábula",
+      "codigo": "C047",
+      "hex": "#d4e2bf",
+      "rgb": [212, 226, 191]
+    },
+    {
+      "nome": "Fada",
+      "codigo": "G011",
+      "hex": "#cfe3e3",
+      "rgb": [207, 227, 227]
+    },
+    {
+      "nome": "Flocos de Neve",
+      "codigo": "C206",
+      "hex": "#e6ece4",
+      "rgb": [230, 236, 228]
+    },
+    {
+      "nome": "Flor do Antúrio",
+      "codigo": "C637",
+      "hex": "#cedda0",
+      "rgb": [206, 221, 160]
+    },
+    {
+      "nome": "Floresta Boreal",
+      "codigo": "N878",
+      "hex": "#5a682f",
+      "rgb": [90, 104, 47]
+    },
+    {
+      "nome": "Floresta Pantanal",
+      "codigo": "N870",
+      "hex": "#5d7a6d",
+      "rgb": [93, 122, 109]
+    },
+    {
+      "nome": "Floresta Temperada",
+      "codigo": "R303",
+      "hex": "#5d703d",
+      "rgb": [93, 112, 61]
+    },
+    {
+      "nome": "Floresta Úmida",
+      "codigo": "R326",
+      "hex": "#006566",
+      "rgb": [0, 101, 102]
+    },
+    {
+      "nome": "Folclore",
+      "codigo": "B049",
+      "hex": "#b0dcb1",
+      "rgb": [176, 220, 177]
+    },
+    {
+      "nome": "Folha de Arruda",
+      "codigo": "N853",
+      "hex": "#789d69",
+      "rgb": [120, 157, 105]
+    },
+    {
+      "nome": "Folha de Gerânio",
+      "codigo": "N808",
+      "hex": "#8bc36a",
+      "rgb": [139, 195, 106]
+    },
+    {
+      "nome": "Folha de Lavanda",
+      "codigo": "N743",
+      "hex": "#a1c2bb",
+      "rgb": [161, 194, 187]
+    },
+    {
+      "nome": "Folha de Oliveira",
+      "codigo": "N841",
+      "hex": "#aaaf97",
+      "rgb": [170, 175, 151]
+    },
+    {
+      "nome": "Folha de Sálvia",
+      "codigo": "N837",
+      "hex": "#a0aea0",
+      "rgb": [160, 174, 160]
+    },
+    {
+      "nome": "Folha de Taioba",
+      "codigo": "N885",
+      "hex": "#425f54",
+      "rgb": [66, 95, 84]
+    },
+    {
+      "nome": "Folha do Cerrado",
+      "codigo": "N840",
+      "hex": "#a9af9a",
+      "rgb": [169, 175, 154]
+    },
+    {
+      "nome": "Folhas ao Vento",
+      "codigo": "N825",
+      "hex": "#bec7b5",
+      "rgb": [190, 199, 181]
+    },
+    {
+      "nome": "Força Interior",
+      "codigo": "E640",
+      "hex": "#71a350",
+      "rgb": [113, 163, 80]
+    },
+    {
+      "nome": "Fundo do Mar",
+      "codigo": "D056",
+      "hex": "#bdc5b1",
+      "rgb": [189, 197, 177]
+    },
+    {
+      "nome": "Fundo do Oceano",
+      "codigo": "R647",
+      "hex": "#004d3c",
+      "rgb": [0, 77, 60]
+    },
+    {
+      "nome": "Galho de Araucária",
+      "codigo": "N854",
+      "hex": "#8d9e5e",
+      "rgb": [141, 158, 94]
+    },
+    {
+      "nome": "Geladinho",
+      "codigo": "R513",
+      "hex": "#e6efd2",
+      "rgb": [230, 239, 210]
+    },
+    {
+      "nome": "Gelato de hortelã",
+      "codigo": "N562",
+      "hex": "#f1f6ed",
+      "rgb": [241, 246, 237]
+    },
+    {
+      "nome": "Gota de Limão",
+      "codigo": "N710",
+      "hex": "#ecf6f6",
+      "rgb": [236, 246, 246]
+    },
+    {
+      "nome": "Grama Molhada",
+      "codigo": "P628",
+      "hex": "#0a8547",
+      "rgb": [10, 133, 71]
+    },
+    {
+      "nome": "Grama Seca",
+      "codigo": "N824",
+      "hex": "#bdc8b7",
+      "rgb": [189, 200, 183]
+    },
+    {
+      "nome": "Grama-Amendoim",
+      "codigo": "N861",
+      "hex": "#2a7f4e",
+      "rgb": [42, 127, 78]
+    },
+    {
+      "nome": "Grão de Esmeralda",
+      "codigo": "N754",
+      "hex": "#399890",
+      "rgb": [57, 152, 144]
+    },
+    {
+      "nome": "Grappa",
+      "codigo": "B637",
+      "hex": "#dce5b6",
+      "rgb": [220, 229, 182]
+    },
+    {
+      "nome": "Ibiza",
+      "codigo": "P068",
+      "hex": "#4c9999",
+      "rgb": [76, 153, 153]
+    },
+    {
+      "nome": "Igarapé",
+      "codigo": "B314",
+      "hex": "#c1e9d7",
+      "rgb": [193, 233, 215]
+    },
+    {
+      "nome": "Ilha Deserta",
+      "codigo": "D323",
+      "hex": "#64a09c",
+      "rgb": [100, 160, 156]
+    },
+    {
+      "nome": "Imã de geladeira",
+      "codigo": "N539",
+      "hex": "#dbe8eb",
+      "rgb": [219, 232, 235]
+    },
+    {
+      "nome": "Imensidão Azul",
+      "codigo": "R330",
+      "hex": "#425c63",
+      "rgb": [66, 92, 99]
+    },
+    {
+      "nome": "Jardim de Esmeraldas",
+      "codigo": "N771",
+      "hex": "#007b6d",
+      "rgb": [0, 123, 109]
+    },
+    {
+      "nome": "Jardineira",
+      "codigo": "Z048",
+      "hex": "#528d87",
+      "rgb": [82, 141, 135]
+    },
+    {
+      "nome": "Jiló",
+      "codigo": "N830",
+      "hex": "#aebd85",
+      "rgb": [174, 189, 133]
+    },
+    {
+      "nome": "Lago Frias",
+      "codigo": "C048",
+      "hex": "#b5e1b3",
+      "rgb": [181, 225, 179]
+    },
+    {
+      "nome": "Lagoa Cristalina",
+      "codigo": "N746",
+      "hex": "#75b1b0",
+      "rgb": [117, 177, 176]
+    },
+    {
+      "nome": "Limoeiro",
+      "codigo": "N876",
+      "hex": "#507152",
+      "rgb": [80, 113, 82]
+    },
+    {
+      "nome": "Limonada Refrescante",
+      "codigo": "E515",
+      "hex": "#e3ece5",
+      "rgb": [227, 236, 229]
+    },
+    {
+      "nome": "Limonada Suíça",
+      "codigo": "A066",
+      "hex": "#d4e4da",
+      "rgb": [212, 228, 218]
+    },
+    {
+      "nome": "Litoral Sul",
+      "codigo": "D320",
+      "hex": "#76b6ac",
+      "rgb": [118, 182, 172]
+    },
+    {
+      "nome": "Lugar Distante",
+      "codigo": "N880",
+      "hex": "#5e6a5f",
+      "rgb": [94, 106, 95]
+    },
+    {
+      "nome": "Luz das Estrelas",
+      "codigo": "A394",
+      "hex": "#ddeaea",
+      "rgb": [221, 234, 234]
+    },
+    {
+      "nome": "Luz Oceânica",
+      "codigo": "N806",
+      "hex": "#7bcdb5",
+      "rgb": [123, 205, 181]
+    },
+    {
+      "nome": "Malaquita",
+      "codigo": "P318",
+      "hex": "#2db697",
+      "rgb": [45, 182, 151]
+    },
+    {
+      "nome": "Maldivas",
+      "codigo": "N726",
+      "hex": "#a5d4d2",
+      "rgb": [165, 212, 210]
+    },
+    {
+      "nome": "Mandacaru",
+      "codigo": "N863",
+      "hex": "#759184",
+      "rgb": [117, 145, 132]
+    },
+    {
+      "nome": "Manguezal",
+      "codigo": "R653",
+      "hex": "#005854",
+      "rgb": [0, 88, 84]
+    },
+    {
+      "nome": "Manjericão",
+      "codigo": "R627",
+      "hex": "#397b35",
+      "rgb": [57, 123, 53]
+    },
+    {
+      "nome": "Mar Caribenho",
+      "codigo": "E068",
+      "hex": "#76b9b8",
+      "rgb": [118, 185, 184]
+    },
+    {
+      "nome": "Mar de Jeri",
+      "codigo": "N729",
+      "hex": "#8ed1ca",
+      "rgb": [142, 209, 202]
+    },
+    {
+      "nome": "Mar Mediterrâneo",
+      "codigo": "C323",
+      "hex": "#79b8b3",
+      "rgb": [121, 184, 179]
+    },
+    {
+      "nome": "Mar Verde",
+      "codigo": "R632",
+      "hex": "#00796f",
+      "rgb": [0, 121, 111]
+    },
+    {
+      "nome": "Marca Texto",
+      "codigo": "N792",
+      "hex": "#c3e49b",
+      "rgb": [195, 228, 155]
+    },
+    {
+      "nome": "Maré Mansa",
+      "codigo": "B544",
+      "hex": "#d1e9e9",
+      "rgb": [209, 233, 233]
+    },
+    {
+      "nome": "Mata Alta",
+      "codigo": "R633",
+      "hex": "#007f5d",
+      "rgb": [0, 127, 93]
+    },
+    {
+      "nome": "Mata Atlântica",
+      "codigo": "R049",
+      "hex": "#32774b",
+      "rgb": [50, 119, 75]
+    },
+    {
+      "nome": "Mata Virgem",
+      "codigo": "P063",
+      "hex": "#008f88",
+      "rgb": [0, 143, 136]
+    },
+    {
+      "nome": "Matcha",
+      "codigo": "N858",
+      "hex": "#809447",
+      "rgb": [128, 148, 71]
+    },
+    {
+      "nome": "Meia-Malha",
+      "codigo": "D205",
+      "hex": "#e9eee4",
+      "rgb": [233, 238, 228]
+    },
+    {
+      "nome": "Menta Suave",
+      "codigo": "A541",
+      "hex": "#dfeabf",
+      "rgb": [223, 234, 191]
+    },
+    {
+      "nome": "Mente Fresca",
+      "codigo": "N787",
+      "hex": "#e0f0c9",
+      "rgb": [224, 240, 201]
+    },
+    {
+      "nome": "Mentolado",
+      "codigo": "P516",
+      "hex": "#e1edee",
+      "rgb": [225, 237, 238]
+    },
+    {
+      "nome": "Mergulho no Mar",
+      "codigo": "A017",
+      "hex": "#e3ebd6",
+      "rgb": [227, 235, 214]
+    },
+    {
+      "nome": "Mergulho Refrescante",
+      "codigo": "N727",
+      "hex": "#a7d8d2",
+      "rgb": [167, 216, 210]
+    },
+    {
+      "nome": "Mesa de Sinuca",
+      "codigo": "R059",
+      "hex": "#077552",
+      "rgb": [7, 117, 82]
+    },
+    {
+      "nome": "Mochila de Aventura",
+      "codigo": "N873",
+      "hex": "#7a8374",
+      "rgb": [122, 131, 116]
+    },
+    {
+      "nome": "Mousse de Limão",
+      "codigo": "A058",
+      "hex": "#dfe7d2",
+      "rgb": [223, 231, 210]
+    },
+    {
+      "nome": "Natureza",
+      "codigo": "R314",
+      "hex": "#009661",
+      "rgb": [0, 150, 97]
+    },
+    {
+      "nome": "Ninfas",
+      "codigo": "R640",
+      "hex": "#54793a",
+      "rgb": [84, 121, 58]
+    },
+    {
+      "nome": "Oceano Índico",
+      "codigo": "C326",
+      "hex": "#90cfcd",
+      "rgb": [144, 207, 205]
+    },
+    {
+      "nome": "Olhar Fresco",
+      "codigo": "C623",
+      "hex": "#a5d05d",
+      "rgb": [165, 208, 93]
+    },
+    {
+      "nome": "Onda Verde",
+      "codigo": "D319",
+      "hex": "#78cfbb",
+      "rgb": [120, 207, 187]
+    },
+    {
+      "nome": "Ora Pro Nobis",
+      "codigo": "N859",
+      "hex": "#8b9744",
+      "rgb": [139, 151, 68]
+    },
+    {
+      "nome": "Ostra",
+      "codigo": "N823",
+      "hex": "#bccabc",
+      "rgb": [188, 202, 188]
+    },
+    {
+      "nome": "Palmeira",
+      "codigo": "E055",
+      "hex": "#899c78",
+      "rgb": [137, 156, 120]
+    },
+    {
+      "nome": "Passeio Ecológico",
+      "codigo": "B644",
+      "hex": "#b8cdb5",
+      "rgb": [184, 205, 181]
+    },
+    {
+      "nome": "Passeio na Mata",
+      "codigo": "P320",
+      "hex": "#1c9080",
+      "rgb": [28, 144, 128]
+    },
+    {
+      "nome": "Pasta de Dentes",
+      "codigo": "B648",
+      "hex": "#9cd3c7",
+      "rgb": [156, 211, 199]
+    },
+    {
+      "nome": "Pau-brasil",
+      "codigo": "R313",
+      "hex": "#45ac5d",
+      "rgb": [69, 172, 93]
+    },
+    {
+      "nome": "Paz",
+      "codigo": "F010",
+      "hex": "#cededd",
+      "rgb": [206, 222, 221]
+    },
+    {
+      "nome": "Pé de Mamona",
+      "codigo": "N852",
+      "hex": "#6e9a6f",
+      "rgb": [110, 154, 111]
+    },
+    {
+      "nome": "Pé de Serra",
+      "codigo": "P326",
+      "hex": "#328181",
+      "rgb": [50, 129, 129]
+    },
+    {
+      "nome": "Pedra de Aquário",
+      "codigo": "N774",
+      "hex": "#859598",
+      "rgb": [133, 149, 152]
+    },
+    {
+      "nome": "Pedra Valiosa",
+      "codigo": "R650",
+      "hex": "#006b68",
+      "rgb": [0, 107, 104]
+    },
+    {
+      "nome": "Pedra Verde",
+      "codigo": "N747",
+      "hex": "#71b1a6",
+      "rgb": [113, 177, 166]
+    },
+    {
+      "nome": "Peixe de Água Doce",
+      "codigo": "N826",
+      "hex": "#c2c8b4",
+      "rgb": [194, 200, 180]
+    },
+    {
+      "nome": "Pinheiro",
+      "codigo": "D302",
+      "hex": "#8c9679",
+      "rgb": [140, 150, 121]
+    },
+    {
+      "nome": "Pisco Sour",
+      "codigo": "N800",
+      "hex": "#e2e7cc",
+      "rgb": [226, 231, 204]
+    },
+    {
+      "nome": "Pistache",
+      "codigo": "D311",
+      "hex": "#a0c89a",
+      "rgb": [160, 200, 154]
+    },
+    {
+      "nome": "Pitão Verde",
+      "codigo": "D625",
+      "hex": "#61bb5a",
+      "rgb": [97, 187, 90]
+    },
+    {
+      "nome": "Planeta Urano",
+      "codigo": "N753",
+      "hex": "#2e9c9a",
+      "rgb": [46, 156, 154]
+    },
+    {
+      "nome": "Planta Fantasma",
+      "codigo": "N838",
+      "hex": "#a3ae9f",
+      "rgb": [163, 174, 159]
+    },
+    {
+      "nome": "Plantação de Hortaliças",
+      "codigo": "R646",
+      "hex": "#224f36",
+      "rgb": [34, 79, 54]
+    },
+    {
+      "nome": "Porcelana",
+      "codigo": "A544",
+      "hex": "#daeeeb",
+      "rgb": [218, 238, 235]
+    },
+    {
+      "nome": "Pradaria",
+      "codigo": "P324",
+      "hex": "#3f6262",
+      "rgb": [63, 98, 98]
+    },
+    {
+      "nome": "Praia de Alagoas",
+      "codigo": "N807",
+      "hex": "#6ec59f",
+      "rgb": [110, 197, 159]
+    },
+    {
+      "nome": "Primaveril",
+      "codigo": "D634",
+      "hex": "#68b18f",
+      "rgb": [104, 177, 143]
+    },
+    {
+      "nome": "Pufe",
+      "codigo": "G043",
+      "hex": "#d7ebdc",
+      "rgb": [215, 235, 220]
+    },
+    {
+      "nome": "Quartzo Verde",
+      "codigo": "N798",
+      "hex": "#d6e5dd",
+      "rgb": [214, 229, 221]
+    },
+    {
+      "nome": "Quebra-pedra",
+      "codigo": "C316",
+      "hex": "#a4c3b5",
+      "rgb": [164, 195, 181]
+    },
+    {
+      "nome": "Quintal de Casa",
+      "codigo": "E320",
+      "hex": "#469a8b",
+      "rgb": [70, 154, 139]
+    },
+    {
+      "nome": "Ramo de Arruda",
+      "codigo": "R321",
+      "hex": "#00746c",
+      "rgb": [0, 116, 108]
+    },
+    {
+      "nome": "Refresco de Menta",
+      "codigo": "N717",
+      "hex": "#cdeeec",
+      "rgb": [205, 238, 236]
+    },
+    {
+      "nome": "Regata",
+      "codigo": "P024",
+      "hex": "#cfdbc3",
+      "rgb": [207, 219, 195]
+    },
+    {
+      "nome": "Renda Portuguesa",
+      "codigo": "D051",
+      "hex": "#83a26e",
+      "rgb": [131, 162, 110]
+    },
+    {
+      "nome": "Rio Bonito",
+      "codigo": "C059",
+      "hex": "#ade0c8",
+      "rgb": [173, 224, 200]
+    },
+    {
+      "nome": "Rio Doce",
+      "codigo": "N733",
+      "hex": "#b9d2d1",
+      "rgb": [185, 210, 209]
+    },
+    {
+      "nome": "Rio Formoso",
+      "codigo": "R630",
+      "hex": "#009073",
+      "rgb": [0, 144, 115]
+    },
+    {
+      "nome": "Rio Límpido",
+      "codigo": "C630",
+      "hex": "#94dab6",
+      "rgb": [148, 218, 182]
+    },
+    {
+      "nome": "Rio Reno",
+      "codigo": "E330",
+      "hex": "#63858e",
+      "rgb": [99, 133, 142]
+    },
+    {
+      "nome": "Rio Serrano",
+      "codigo": "E066",
+      "hex": "#78b0b2",
+      "rgb": [120, 176, 178]
+    },
+    {
+      "nome": "Rua Arborizada",
+      "codigo": "P312",
+      "hex": "#469a4b",
+      "rgb": [70, 154, 75]
+    },
+    {
+      "nome": "Sálvia",
+      "codigo": "N864",
+      "hex": "#8b988a",
+      "rgb": [139, 152, 138]
+    },
+    {
+      "nome": "Sálvia Dourada",
+      "codigo": "N857",
+      "hex": "#718f4b",
+      "rgb": [113, 143, 75]
+    },
+    {
+      "nome": "Samambaia",
+      "codigo": "E050",
+      "hex": "#5c955c",
+      "rgb": [92, 149, 92]
+    },
+    {
+      "nome": "Samauma",
+      "codigo": "N884",
+      "hex": "#43605b",
+      "rgb": [67, 96, 91]
+    },
+    {
+      "nome": "Sapatilha Verde",
+      "codigo": "P543",
+      "hex": "#bdeae0",
+      "rgb": [189, 234, 224]
+    },
+    {
+      "nome": "Selva Encantada",
+      "codigo": "D627",
+      "hex": "#73c586",
+      "rgb": [115, 197, 134]
+    },
+    {
+      "nome": "Semente de Abóbora",
+      "codigo": "N839",
+      "hex": "#a9b3a0",
+      "rgb": [169, 179, 160]
+    },
+    {
+      "nome": "Sereia do Mar",
+      "codigo": "B630",
+      "hex": "#bbe7cf",
+      "rgb": [187, 231, 207]
+    },
+    {
+      "nome": "Sereno",
+      "codigo": "E516",
+      "hex": "#e2e8e2",
+      "rgb": [226, 232, 226]
+    },
+    {
+      "nome": "Serra da Bocaina",
+      "codigo": "P313",
+      "hex": "#6cc379",
+      "rgb": [108, 195, 121]
+    },
+    {
+      "nome": "Serra do mar",
+      "codigo": "N785",
+      "hex": "#5b7974",
+      "rgb": [91, 121, 116]
+    },
+    {
+      "nome": "Serra Gaúcha",
+      "codigo": "E057",
+      "hex": "#4f7b65",
+      "rgb": [79, 123, 101]
+    },
+    {
+      "nome": "Soda Italiana",
+      "codigo": "R543",
+      "hex": "#a4e2d3",
+      "rgb": [164, 226, 211]
+    },
+    {
+      "nome": "Sombra Verde",
+      "codigo": "P621",
+      "hex": "#a9bd36",
+      "rgb": [169, 189, 54]
+    },
+    {
+      "nome": "Sonho e Fantasia",
+      "codigo": "D633",
+      "hex": "#5cb297",
+      "rgb": [92, 178, 151]
+    },
+    {
+      "nome": "Sorvete de Menta",
+      "codigo": "J057",
+      "hex": "#bfd2a2",
+      "rgb": [191, 210, 162]
+    },
+    {
+      "nome": "Suco de Clorofila",
+      "codigo": "C050",
+      "hex": "#afdf9a",
+      "rgb": [175, 223, 154]
+    },
+    {
+      "nome": "Suco de Limão",
+      "codigo": "A047",
+      "hex": "#e4ebd2",
+      "rgb": [228, 235, 210]
+    },
+    {
+      "nome": "Suspiro Mentolado",
+      "codigo": "C542",
+      "hex": "#caeedd",
+      "rgb": [202, 238, 221]
+    },
+    {
+      "nome": "Tartaruga Verde",
+      "codigo": "N827",
+      "hex": "#c6cab4",
+      "rgb": [198, 202, 180]
+    },
+    {
+      "nome": "Tempero Natural",
+      "codigo": "R624",
+      "hex": "#639b3a",
+      "rgb": [99, 155, 58]
+    },
+    {
+      "nome": "Tempero Verde",
+      "codigo": "P321",
+      "hex": "#318077",
+      "rgb": [49, 128, 119]
+    },
+    {
+      "nome": "Terrário de Suculentas",
+      "codigo": "N836",
+      "hex": "#a1afa5",
+      "rgb": [161, 175, 165]
+    },
+    {
+      "nome": "Trilha na Mata",
+      "codigo": "N874",
+      "hex": "#6d7c5f",
+      "rgb": [109, 124, 95]
+    },
+    {
+      "nome": "Tundra",
+      "codigo": "E061",
+      "hex": "#6b9e8e",
+      "rgb": [107, 158, 142]
+    },
+    {
+      "nome": "Vaso de Cerâmica",
+      "codigo": "E060",
+      "hex": "#79a8a1",
+      "rgb": [121, 168, 161]
+    },
+    {
+      "nome": "Vento Bom",
+      "codigo": "C514",
+      "hex": "#ecf1e6",
+      "rgb": [236, 241, 230]
+    },
+    {
+      "nome": "Verde Camuflagem",
+      "codigo": "N871",
+      "hex": "#5d7866",
+      "rgb": [93, 120, 102]
+    },
+    {
+      "nome": "Verde Cartolina",
+      "codigo": "N790",
+      "hex": "#b6e6af",
+      "rgb": [182, 230, 175]
+    },
+    {
+      "nome": "Verde esfumaçado",
+      "codigo": "N845",
+      "hex": "#8ba692",
+      "rgb": [139, 166, 146]
+    },
+    {
+      "nome": "Verde litoral",
+      "codigo": "N844",
+      "hex": "#8caa9c",
+      "rgb": [140, 170, 156]
+    },
+    {
+      "nome": "Verde Misterioso",
+      "codigo": "N860",
+      "hex": "#007661",
+      "rgb": [0, 118, 97]
+    },
+    {
+      "nome": "Verde Sublime",
+      "codigo": "N799",
+      "hex": "#d9e4d2",
+      "rgb": [217, 228, 210]
+    },
+    {
+      "nome": "Verde Taiga",
+      "codigo": "N877",
+      "hex": "#446539",
+      "rgb": [68, 101, 57]
+    },
+    {
+      "nome": "Verde-água",
+      "codigo": "RM029",
+      "hex": "#d7e7d7",
+      "rgb": [215, 231, 215]
+    },
+    {
+      "nome": "Verde-amizade",
+      "codigo": "P323",
+      "hex": "#11908f",
+      "rgb": [17, 144, 143]
+    },
+    {
+      "nome": "Verde-arbusto",
+      "codigo": "P643",
+      "hex": "#487342",
+      "rgb": [72, 115, 66]
+    },
+    {
+      "nome": "Verde-boêmia",
+      "codigo": "B315",
+      "hex": "#b1d6c0",
+      "rgb": [177, 214, 192]
+    },
+    {
+      "nome": "Verde-campestre",
+      "codigo": "D314",
+      "hex": "#82d4b3",
+      "rgb": [130, 212, 179]
+    },
+    {
+      "nome": "Verde-catamarã",
+      "codigo": "H044",
+      "hex": "#b2cfc5",
+      "rgb": [178, 207, 197]
+    },
+    {
+      "nome": "Verde-chá",
+      "codigo": "E620",
+      "hex": "#bdd057",
+      "rgb": [189, 208, 87]
+    },
+    {
+      "nome": "Verde-cítrico",
+      "codigo": "R620",
+      "hex": "#a2bb25",
+      "rgb": [162, 187, 37]
+    },
+    {
+      "nome": "Verde-colegial",
+      "codigo": "R058",
+      "hex": "#546a51",
+      "rgb": [84, 106, 81]
+    },
+    {
+      "nome": "Verde-cristalino",
+      "codigo": "Z052",
+      "hex": "#b9e7dc",
+      "rgb": [185, 231, 220]
+    },
+    {
+      "nome": "Verde-fashion",
+      "codigo": "P305",
+      "hex": "#aed367",
+      "rgb": [174, 211, 103]
+    },
+    {
+      "nome": "Verde-flúor",
+      "codigo": "P306",
+      "hex": "#8aca5b",
+      "rgb": [138, 202, 91]
+    },
+    {
+      "nome": "Verde-folia",
+      "codigo": "R305",
+      "hex": "#9fcc4b",
+      "rgb": [159, 204, 75]
+    },
+    {
+      "nome": "Verde-gélido",
+      "codigo": "A312",
+      "hex": "#d4e8cf",
+      "rgb": [212, 232, 207]
+    },
+    {
+      "nome": "Verde-lavado",
+      "codigo": "B055",
+      "hex": "#d9e1ce",
+      "rgb": [217, 225, 206]
+    },
+    {
+      "nome": "Verde-loteria",
+      "codigo": "P299",
+      "hex": "#b1ca52",
+      "rgb": [177, 202, 82]
+    },
+    {
+      "nome": "Verde-marina",
+      "codigo": "B326",
+      "hex": "#a9d3d2",
+      "rgb": [169, 211, 210]
+    },
+    {
+      "nome": "Verde-nascente",
+      "codigo": "N041",
+      "hex": "#60c4ae",
+      "rgb": [96, 196, 174]
+    },
+    {
+      "nome": "Verde-neon",
+      "codigo": "R299",
+      "hex": "#a7c643",
+      "rgb": [167, 198, 67]
+    },
+    {
+      "nome": "Verde-nostalgia",
+      "codigo": "D063",
+      "hex": "#48c0b2",
+      "rgb": [72, 192, 178]
+    },
+    {
+      "nome": "Verde-orgânico",
+      "codigo": "C310",
+      "hex": "#aac5a6",
+      "rgb": [170, 197, 166]
+    },
+    {
+      "nome": "Verde-ousadia",
+      "codigo": "R319",
+      "hex": "#00a494",
+      "rgb": [0, 164, 148]
+    },
+    {
+      "nome": "Verde-pálido",
+      "codigo": "Z051",
+      "hex": "#daece0",
+      "rgb": [218, 236, 224]
+    },
+    {
+      "nome": "Verde-paraíso",
+      "codigo": "D043",
+      "hex": "#c1df93",
+      "rgb": [193, 223, 147]
+    },
+    {
+      "nome": "Verde-pastel",
+      "codigo": "E058",
+      "hex": "#9fb79c",
+      "rgb": [159, 183, 156]
+    },
+    {
+      "nome": "Verde-preguiça",
+      "codigo": "C058",
+      "hex": "#cadec4",
+      "rgb": [202, 222, 196]
+    },
+    {
+      "nome": "Verde-silencioso",
+      "codigo": "C061",
+      "hex": "#b8d1c3",
+      "rgb": [184, 209, 195]
+    },
+    {
+      "nome": "Verde-tecnológico",
+      "codigo": "P319",
+      "hex": "#36b9a8",
+      "rgb": [54, 185, 168]
+    },
+    {
+      "nome": "Verde-trevo",
+      "codigo": "D049",
+      "hex": "#65b475",
+      "rgb": [101, 180, 117]
+    },
+    {
+      "nome": "Verde-tropa",
+      "codigo": "R639",
+      "hex": "#6a833a",
+      "rgb": [106, 131, 58]
+    },
+    {
+      "nome": "Verde-tropical",
+      "codigo": "E318",
+      "hex": "#58c7a6",
+      "rgb": [88, 199, 166]
+    },
+    {
+      "nome": "Vida Aquática",
+      "codigo": "C543",
+      "hex": "#bfe6da",
+      "rgb": [191, 230, 218]
+    },
+    {
+      "nome": "Vinho Verde",
+      "codigo": "A274",
+      "hex": "#e3edd9",
+      "rgb": [227, 237, 217]
+    },
+    {
+      "nome": "Vitral",
+      "codigo": "E306",
+      "hex": "#a8d884",
+      "rgb": [168, 216, 132]
+    },
+    {
+      "nome": "Voo-livre",
+      "codigo": "P064",
+      "hex": "#548a88",
+      "rgb": [84, 138, 136]
+    },
+    {
+      "nome": "Xarope de Menta",
+      "codigo": "E314",
+      "hex": "#53c199",
+      "rgb": [83, 193, 153]
+    }
+  ]
+}

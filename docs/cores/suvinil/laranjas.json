@@ -1,0 +1,932 @@
+{
+  "marca": "Suvinil",
+  "familia": "Laranjas",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Adormecida",
+      "codigo": "V091",
+      "hex": "#f7e0cc",
+      "rgb": [247, 224, 204]
+    },
+    {
+      "nome": "África",
+      "codigo": "E599",
+      "hex": "#f6953e",
+      "rgb": [246, 149, 62]
+    },
+    {
+      "nome": "Afrobeat",
+      "codigo": "R593",
+      "hex": "#ed7d3b",
+      "rgb": [237, 125, 59]
+    },
+    {
+      "nome": "Agreste",
+      "codigo": "D118",
+      "hex": "#dba88b",
+      "rgb": [219, 168, 139]
+    },
+    {
+      "nome": "Agulha de Costura",
+      "codigo": "H108",
+      "hex": "#e3d8cc",
+      "rgb": [227, 216, 204]
+    },
+    {
+      "nome": "Alaranjado Vintage",
+      "codigo": "E266",
+      "hex": "#ffa75c",
+      "rgb": [255, 167, 92]
+    },
+    {
+      "nome": "Amarelo dos Andes",
+      "codigo": "B128",
+      "hex": "#f9d4a8",
+      "rgb": [249, 212, 168]
+    },
+    {
+      "nome": "Amber",
+      "codigo": "R598",
+      "hex": "#bf6f3f",
+      "rgb": [191, 111, 63]
+    },
+    {
+      "nome": "Amendoim",
+      "codigo": "N583",
+      "hex": "#cfb08e",
+      "rgb": [207, 176, 142]
+    },
+    {
+      "nome": "Amor-sem-fim",
+      "codigo": "A088",
+      "hex": "#e7ded7",
+      "rgb": [231, 222, 215]
+    },
+    {
+      "nome": "Angelim Vermelho",
+      "codigo": "N634",
+      "hex": "#845a3e",
+      "rgb": [132, 90, 62]
+    },
+    {
+      "nome": "Aquarela Pêssego",
+      "codigo": "B595",
+      "hex": "#fbcdad",
+      "rgb": [251, 205, 173]
+    },
+    {
+      "nome": "Areia",
+      "codigo": "RM003",
+      "hex": "#eee0c7",
+      "rgb": [238, 224, 199]
+    },
+    {
+      "nome": "Areia do Deserto",
+      "codigo": "B166",
+      "hex": "#e3dacd",
+      "rgb": [227, 218, 205]
+    },
+    {
+      "nome": "Argila molhada",
+      "codigo": "N641",
+      "hex": "#774220",
+      "rgb": [119, 66, 32]
+    },
+    {
+      "nome": "Bacupari do Cerrado",
+      "codigo": "C601",
+      "hex": "#ffc27c",
+      "rgb": [255, 194, 124]
+    },
+    {
+      "nome": "Baião",
+      "codigo": "C594",
+      "hex": "#f7a879",
+      "rgb": [247, 168, 121]
+    },
+    {
+      "nome": "Bala de Caramelo",
+      "codigo": "R132",
+      "hex": "#bd7740",
+      "rgb": [189, 119, 64]
+    },
+    {
+      "nome": "Base Soft",
+      "codigo": "C271",
+      "hex": "#f0c49f",
+      "rgb": [240, 196, 159]
+    },
+    {
+      "nome": "Baú do Tesouro",
+      "codigo": "N615",
+      "hex": "#a18067",
+      "rgb": [161, 128, 103]
+    },
+    {
+      "nome": "Beira do Cais",
+      "codigo": "N614",
+      "hex": "#a18366",
+      "rgb": [161, 131, 102]
+    },
+    {
+      "nome": "Berimbau",
+      "codigo": "D172",
+      "hex": "#b49b84",
+      "rgb": [180, 155, 132]
+    },
+    {
+      "nome": "Biscoito-champagne",
+      "codigo": "D268",
+      "hex": "#d6a177",
+      "rgb": [214, 161, 119]
+    },
+    {
+      "nome": "Bola de Basquete",
+      "codigo": "N589",
+      "hex": "#d29963",
+      "rgb": [210, 153, 99]
+    },
+    {
+      "nome": "Bolacha-do-mar",
+      "codigo": "N616",
+      "hex": "#9f7d68",
+      "rgb": [159, 125, 104]
+    },
+    {
+      "nome": "Bolo de Nozes",
+      "codigo": "D276",
+      "hex": "#c9ad8c",
+      "rgb": [201, 173, 140]
+    },
+    {
+      "nome": "Bota de Inverno",
+      "codigo": "D710",
+      "hex": "#907967",
+      "rgb": [144, 121, 103]
+    },
+    {
+      "nome": "Bronze",
+      "codigo": "E118",
+      "hex": "#d09375",
+      "rgb": [208, 147, 117]
+    },
+    {
+      "nome": "Bumba Meu Boi",
+      "codigo": "E121",
+      "hex": "#f29f6d",
+      "rgb": [242, 159, 109]
+    },
+    {
+      "nome": "Cabaça",
+      "codigo": "E271",
+      "hex": "#eeaf7a",
+      "rgb": [238, 175, 122]
+    },
+    {
+      "nome": "Café com Nata",
+      "codigo": "Y037",
+      "hex": "#6b5b51",
+      "rgb": [107, 91, 81]
+    },
+    {
+      "nome": "Caju",
+      "codigo": "D266",
+      "hex": "#ffba81",
+      "rgb": [255, 186, 129]
+    },
+    {
+      "nome": "Calcita Alaranjada",
+      "codigo": "Y010",
+      "hex": "#c98b5a",
+      "rgb": [201, 139, 90]
+    },
+    {
+      "nome": "Calda de Maple",
+      "codigo": "Y003",
+      "hex": "#b9714b",
+      "rgb": [185, 113, 75]
+    },
+    {
+      "nome": "Camélia-laranja",
+      "codigo": "B598",
+      "hex": "#f5b07c",
+      "rgb": [245, 176, 124]
+    },
+    {
+      "nome": "Camelo",
+      "codigo": "B270",
+      "hex": "#d1bdab",
+      "rgb": [209, 189, 171]
+    },
+    {
+      "nome": "Canela",
+      "codigo": "L114",
+      "hex": "#ac7a57",
+      "rgb": [172, 122, 87]
+    },
+    {
+      "nome": "Canela-em-pó",
+      "codigo": "R719",
+      "hex": "#9b6031",
+      "rgb": [155, 96, 49]
+    },
+    {
+      "nome": "Canguru",
+      "codigo": "K108",
+      "hex": "#9d8976",
+      "rgb": [157, 137, 118]
+    },
+    {
+      "nome": "Canjica",
+      "codigo": "B277",
+      "hex": "#e9d1b8",
+      "rgb": [233, 209, 184]
+    },
+    {
+      "nome": "Capivara",
+      "codigo": "N627",
+      "hex": "#8a6e53",
+      "rgb": [138, 110, 83]
+    },
+    {
+      "nome": "Capoeira",
+      "codigo": "C172",
+      "hex": "#cbb59c",
+      "rgb": [203, 181, 156]
+    },
+    {
+      "nome": "Castanha Portuguesa",
+      "codigo": "D270",
+      "hex": "#bb977c",
+      "rgb": [187, 151, 124]
+    },
+    {
+      "nome": "Castanha-de-caju",
+      "codigo": "A173",
+      "hex": "#efe5d6",
+      "rgb": [239, 229, 214]
+    },
+    {
+      "nome": "Castanha-do-pará",
+      "codigo": "E172",
+      "hex": "#92725d",
+      "rgb": [146, 114, 93]
+    },
+    {
+      "nome": "Castanho",
+      "codigo": "P263",
+      "hex": "#906749",
+      "rgb": [144, 103, 73]
+    },
+    {
+      "nome": "Chapéu de Sol",
+      "codigo": "X156",
+      "hex": "#d8a488",
+      "rgb": [216, 164, 136]
+    },
+    {
+      "nome": "Chocolate Suíço",
+      "codigo": "P720",
+      "hex": "#a17752",
+      "rgb": [161, 119, 82]
+    },
+    {
+      "nome": "Ciranda",
+      "codigo": "E130",
+      "hex": "#fdbe81",
+      "rgb": [253, 190, 129]
+    },
+    {
+      "nome": "Cobertura de Laranja",
+      "codigo": "P604",
+      "hex": "#f79c13",
+      "rgb": [247, 156, 19]
+    },
+    {
+      "nome": "Coco Seco",
+      "codigo": "N594",
+      "hex": "#c57c56",
+      "rgb": [197, 124, 86]
+    },
+    {
+      "nome": "Cogumelo Shitake",
+      "codigo": "C713",
+      "hex": "#aa8c71",
+      "rgb": [170, 140, 113]
+    },
+    {
+      "nome": "Cravo e Canela",
+      "codigo": "N628",
+      "hex": "#886855",
+      "rgb": [136, 104, 85]
+    },
+    {
+      "nome": "Crème Brûlée",
+      "codigo": "E268",
+      "hex": "#c79471",
+      "rgb": [199, 148, 113]
+    },
+    {
+      "nome": "Crepúsculo",
+      "codigo": "D123",
+      "hex": "#f29469",
+      "rgb": [242, 148, 105]
+    },
+    {
+      "nome": "Croissant",
+      "codigo": "B032",
+      "hex": "#efd4af",
+      "rgb": [239, 212, 175]
+    },
+    {
+      "nome": "Cuia de Chimarrão",
+      "codigo": "E270",
+      "hex": "#aa7f59",
+      "rgb": [170, 127, 89]
+    },
+    {
+      "nome": "Cupuaçu",
+      "codigo": "R599",
+      "hex": "#cb7624",
+      "rgb": [203, 118, 36]
+    },
+    {
+      "nome": "Damasco",
+      "codigo": "E129",
+      "hex": "#f5b063",
+      "rgb": [245, 176, 99]
+    },
+    {
+      "nome": "Damasco Suave",
+      "codigo": "A598",
+      "hex": "#f6c8a0",
+      "rgb": [246, 200, 160]
+    },
+    {
+      "nome": "Doce de Abóbora",
+      "codigo": "P130",
+      "hex": "#e69960",
+      "rgb": [230, 153, 96]
+    },
+    {
+      "nome": "Doce de Caju",
+      "codigo": "R375",
+      "hex": "#88694f",
+      "rgb": [136, 105, 79]
+    },
+    {
+      "nome": "Doce de Damasco",
+      "codigo": "D129",
+      "hex": "#f6c68c",
+      "rgb": [246, 198, 140]
+    },
+    {
+      "nome": "Doce de Gengibre",
+      "codigo": "D602",
+      "hex": "#ffa83b",
+      "rgb": [255, 168, 59]
+    },
+    {
+      "nome": "Duna Maranhense",
+      "codigo": "E508",
+      "hex": "#e8dcc6",
+      "rgb": [232, 220, 198]
+    },
+    {
+      "nome": "Estrada da Fazenda",
+      "codigo": "P599",
+      "hex": "#e18c37",
+      "rgb": [225, 140, 55]
+    },
+    {
+      "nome": "Estrada de Terra",
+      "codigo": "E371",
+      "hex": "#836f62",
+      "rgb": [131, 111, 98]
+    },
+    {
+      "nome": "Estrada Velha",
+      "codigo": "D274",
+      "hex": "#bfa081",
+      "rgb": [191, 160, 129]
+    },
+    {
+      "nome": "Fascínio",
+      "codigo": "R604",
+      "hex": "#f5991d",
+      "rgb": [245, 153, 29]
+    },
+    {
+      "nome": "Festa Junina",
+      "codigo": "E131",
+      "hex": "#f8994a",
+      "rgb": [248, 153, 74]
+    },
+    {
+      "nome": "Filtro de Barro",
+      "codigo": "N625",
+      "hex": "#8d5226",
+      "rgb": [141, 82, 38]
+    },
+    {
+      "nome": "Final de Tarde",
+      "codigo": "B594",
+      "hex": "#f6b58e",
+      "rgb": [246, 181, 142]
+    },
+    {
+      "nome": "Flor-de-anis",
+      "codigo": "D263",
+      "hex": "#c39a81",
+      "rgb": [195, 154, 129]
+    },
+    {
+      "nome": "Folha de Tabaco",
+      "codigo": "S115",
+      "hex": "#b39a87",
+      "rgb": [179, 154, 135]
+    },
+    {
+      "nome": "Folhas de Outono",
+      "codigo": "E126",
+      "hex": "#f8a45a",
+      "rgb": [248, 164, 90]
+    },
+    {
+      "nome": "Forró",
+      "codigo": "P267",
+      "hex": "#f69c5c",
+      "rgb": [246, 156, 92]
+    },
+    {
+      "nome": "Frescor de Laranja",
+      "codigo": "B601",
+      "hex": "#ffce92",
+      "rgb": [255, 206, 146]
+    },
+    {
+      "nome": "Frevo",
+      "codigo": "R135",
+      "hex": "#f5a336",
+      "rgb": [245, 163, 54]
+    },
+    {
+      "nome": "Fruta-da-condessa",
+      "codigo": "S134",
+      "hex": "#ecbfae",
+      "rgb": [236, 191, 174]
+    },
+    {
+      "nome": "Frutas Naturais",
+      "codigo": "C596",
+      "hex": "#f4b693",
+      "rgb": [244, 182, 147]
+    },
+    {
+      "nome": "Geléia de Mocotó",
+      "codigo": "N611",
+      "hex": "#a55d21",
+      "rgb": [165, 93, 33]
+    },
+    {
+      "nome": "General",
+      "codigo": "P125",
+      "hex": "#ea783b",
+      "rgb": [234, 120, 59]
+    },
+    {
+      "nome": "Gergelim",
+      "codigo": "A112",
+      "hex": "#f2d9c7",
+      "rgb": [242, 217, 199]
+    },
+    {
+      "nome": "Granadilha",
+      "codigo": "D591",
+      "hex": "#fba165",
+      "rgb": [251, 161, 101]
+    },
+    {
+      "nome": "Humanidade",
+      "codigo": "D532",
+      "hex": "#f4e4ca",
+      "rgb": [244, 228, 202]
+    },
+    {
+      "nome": "Início do Verão",
+      "codigo": "A594",
+      "hex": "#f1c3a3",
+      "rgb": [241, 195, 163]
+    },
+    {
+      "nome": "Jenipapo",
+      "codigo": "D128",
+      "hex": "#fab375",
+      "rgb": [250, 179, 117]
+    },
+    {
+      "nome": "Laranja Açucarada",
+      "codigo": "D271",
+      "hex": "#f3bb8e",
+      "rgb": [243, 187, 142]
+    },
+    {
+      "nome": "Lascas de Macadâmia",
+      "codigo": "A378",
+      "hex": "#e6dccd",
+      "rgb": [230, 220, 205]
+    },
+    {
+      "nome": "Luxo",
+      "codigo": "J084",
+      "hex": "#fdd9b3",
+      "rgb": [253, 217, 179]
+    },
+    {
+      "nome": "Madagascar",
+      "codigo": "D166",
+      "hex": "#ab9782",
+      "rgb": [171, 151, 130]
+    },
+    {
+      "nome": "Mamão com Açucar",
+      "codigo": "R712",
+      "hex": "#f98f0d",
+      "rgb": [249, 143, 13]
+    },
+    {
+      "nome": "Maracá",
+      "codigo": "C591",
+      "hex": "#fcb384",
+      "rgb": [252, 179, 132]
+    },
+    {
+      "nome": "Marmelada",
+      "codigo": "R120",
+      "hex": "#b0683c",
+      "rgb": [176, 104, 60]
+    },
+    {
+      "nome": "Marrakesh",
+      "codigo": "R592",
+      "hex": "#f87e08",
+      "rgb": [248, 126, 8]
+    },
+    {
+      "nome": "Marrom Bombom",
+      "codigo": "P371",
+      "hex": "#796255",
+      "rgb": [121, 98, 85]
+    },
+    {
+      "nome": "Marshmallow",
+      "codigo": "F119",
+      "hex": "#f1e8e3",
+      "rgb": [241, 232, 227]
+    },
+    {
+      "nome": "Meia-calça",
+      "codigo": "H116",
+      "hex": "#e1cbb5",
+      "rgb": [225, 203, 181]
+    },
+    {
+      "nome": "Mel",
+      "codigo": "RM019",
+      "hex": "#e7bd87",
+      "rgb": [231, 189, 135]
+    },
+    {
+      "nome": "Melado",
+      "codigo": "P270",
+      "hex": "#a5764b",
+      "rgb": [165, 118, 75]
+    },
+    {
+      "nome": "Miçanga",
+      "codigo": "C381",
+      "hex": "#fda333",
+      "rgb": [253, 163, 51]
+    },
+    {
+      "nome": "Moldura de retrato",
+      "codigo": "N640",
+      "hex": "#7c4922",
+      "rgb": [124, 73, 34]
+    },
+    {
+      "nome": "Mormaço",
+      "codigo": "G096",
+      "hex": "#f8dac4",
+      "rgb": [248, 218, 196]
+    },
+    {
+      "nome": "Naturale",
+      "codigo": "J091",
+      "hex": "#f9d0b5",
+      "rgb": [249, 208, 181]
+    },
+    {
+      "nome": "Néctar de Pêssego",
+      "codigo": "J090",
+      "hex": "#fdc59f",
+      "rgb": [253, 197, 159]
+    },
+    {
+      "nome": "Nêspera",
+      "codigo": "D121",
+      "hex": "#fdc293",
+      "rgb": [253, 194, 147]
+    },
+    {
+      "nome": "Noz-moscada",
+      "codigo": "D173",
+      "hex": "#c3a993",
+      "rgb": [195, 169, 147]
+    },
+    {
+      "nome": "Ocre",
+      "codigo": "E122",
+      "hex": "#e09158",
+      "rgb": [224, 145, 88]
+    },
+    {
+      "nome": "Paisagem de Marte",
+      "codigo": "R597",
+      "hex": "#d58545",
+      "rgb": [213, 133, 69]
+    },
+    {
+      "nome": "Palito de Picolé",
+      "codigo": "B373",
+      "hex": "#d6cdc7",
+      "rgb": [214, 205, 199]
+    },
+    {
+      "nome": "Papaia",
+      "codigo": "E262",
+      "hex": "#cf9372",
+      "rgb": [207, 147, 114]
+    },
+    {
+      "nome": "Papel Sedoso",
+      "codigo": "D533",
+      "hex": "#f9e2c4",
+      "rgb": [249, 226, 196]
+    },
+    {
+      "nome": "Pasta de Amendoim",
+      "codigo": "B172",
+      "hex": "#e1d2be",
+      "rgb": [225, 210, 190]
+    },
+    {
+      "nome": "Pedrisco Palha",
+      "codigo": "N576",
+      "hex": "#dcd3c6",
+      "rgb": [220, 211, 198]
+    },
+    {
+      "nome": "Peixe Palhaço",
+      "codigo": "P587",
+      "hex": "#e4723d",
+      "rgb": [228, 114, 61]
+    },
+    {
+      "nome": "Pequi de Goiás",
+      "codigo": "C602",
+      "hex": "#ffb55e",
+      "rgb": [255, 181, 94]
+    },
+    {
+      "nome": "Pérola",
+      "codigo": "RM015",
+      "hex": "#efe0ca",
+      "rgb": [239, 224, 202]
+    },
+    {
+      "nome": "Pérola Cintilante",
+      "codigo": "B120",
+      "hex": "#faddbf",
+      "rgb": [250, 221, 191]
+    },
+    {
+      "nome": "Pêssego",
+      "codigo": "RM022",
+      "hex": "#edc4a7",
+      "rgb": [237, 196, 167]
+    },
+    {
+      "nome": "Pêssego-suave",
+      "codigo": "A530",
+      "hex": "#f3e8df",
+      "rgb": [243, 232, 223]
+    },
+    {
+      "nome": "Pinhão",
+      "codigo": "P167",
+      "hex": "#5f4f45",
+      "rgb": [95, 79, 69]
+    },
+    {
+      "nome": "Pinus",
+      "codigo": "N575",
+      "hex": "#dcd9c6",
+      "rgb": [220, 217, 198]
+    },
+    {
+      "nome": "Polpa de Pêssego",
+      "codigo": "D595",
+      "hex": "#ffa16d",
+      "rgb": [255, 161, 109]
+    },
+    {
+      "nome": "Pôr-do-sol",
+      "codigo": "R266",
+      "hex": "#e87e2d",
+      "rgb": [232, 126, 45]
+    },
+    {
+      "nome": "Puma",
+      "codigo": "B711",
+      "hex": "#d3c9bb",
+      "rgb": [211, 201, 187]
+    },
+    {
+      "nome": "Quase Rosa",
+      "codigo": "C531",
+      "hex": "#f7e7d9",
+      "rgb": [247, 231, 217]
+    },
+    {
+      "nome": "Rapadura",
+      "codigo": "R263",
+      "hex": "#92613e",
+      "rgb": [146, 97, 62]
+    },
+    {
+      "nome": "Ratan",
+      "codigo": "N577",
+      "hex": "#dbd2c7",
+      "rgb": [219, 210, 199]
+    },
+    {
+      "nome": "Recheio de Avelã",
+      "codigo": "X085",
+      "hex": "#d5bc9f",
+      "rgb": [213, 188, 159]
+    },
+    {
+      "nome": "Rosa-alaranjada",
+      "codigo": "P266",
+      "hex": "#ff9748",
+      "rgb": [255, 151, 72]
+    },
+    {
+      "nome": "Rosa-champanhe",
+      "codigo": "A606",
+      "hex": "#fcddac",
+      "rgb": [252, 221, 172]
+    },
+    {
+      "nome": "Rosa-queimado",
+      "codigo": "Z016",
+      "hex": "#d0a993",
+      "rgb": [208, 169, 147]
+    },
+    {
+      "nome": "Rum",
+      "codigo": "P271",
+      "hex": "#e7a05f",
+      "rgb": [231, 160, 95]
+    },
+    {
+      "nome": "Saída de Banho",
+      "codigo": "V125",
+      "hex": "#e6c6b6",
+      "rgb": [230, 198, 182]
+    },
+    {
+      "nome": "Samba",
+      "codigo": "E589",
+      "hex": "#e68453",
+      "rgb": [230, 132, 83]
+    },
+    {
+      "nome": "Semente de Angico",
+      "codigo": "N635",
+      "hex": "#80543c",
+      "rgb": [128, 84, 60]
+    },
+    {
+      "nome": "Seriguela",
+      "codigo": "D131",
+      "hex": "#f8bb72",
+      "rgb": [248, 187, 114]
+    },
+    {
+      "nome": "Sol de Inverno",
+      "codigo": "E591",
+      "hex": "#f99452",
+      "rgb": [249, 148, 82]
+    },
+    {
+      "nome": "Sol de Outono",
+      "codigo": "B124",
+      "hex": "#fbdbbf",
+      "rgb": [251, 219, 191]
+    },
+    {
+      "nome": "Sorvete de Mamão",
+      "codigo": "C114",
+      "hex": "#febe9a",
+      "rgb": [254, 190, 154]
+    },
+    {
+      "nome": "Suco de Tangerina",
+      "codigo": "N570",
+      "hex": "#ea8047",
+      "rgb": [234, 128, 71]
+    },
+    {
+      "nome": "Tangerina Fresca",
+      "codigo": "P595",
+      "hex": "#f3883c",
+      "rgb": [243, 136, 60]
+    },
+    {
+      "nome": "Tapete Marroquino",
+      "codigo": "P593",
+      "hex": "#f28a21",
+      "rgb": [242, 138, 33]
+    },
+    {
+      "nome": "Terra Arada",
+      "codigo": "P375",
+      "hex": "#97785d",
+      "rgb": [151, 120, 93]
+    },
+    {
+      "nome": "Tijolo",
+      "codigo": "R121",
+      "hex": "#c16c45",
+      "rgb": [193, 108, 69]
+    },
+    {
+      "nome": "Tijolo Queimado",
+      "codigo": "P598",
+      "hex": "#cd7d47",
+      "rgb": [205, 125, 71]
+    },
+    {
+      "nome": "Topázio Bruto",
+      "codigo": "P120",
+      "hex": "#c07d55",
+      "rgb": [192, 125, 85]
+    },
+    {
+      "nome": "Trigo",
+      "codigo": "R534",
+      "hex": "#ecdcc4",
+      "rgb": [236, 220, 196]
+    },
+    {
+      "nome": "Tronco",
+      "codigo": "P168",
+      "hex": "#796559",
+      "rgb": [121, 101, 89]
+    },
+    {
+      "nome": "Tropicália",
+      "codigo": "C595",
+      "hex": "#ffb182",
+      "rgb": [255, 177, 130]
+    },
+    {
+      "nome": "Veraneio",
+      "codigo": "E533",
+      "hex": "#fcdeb7",
+      "rgb": [252, 222, 183]
+    },
+    {
+      "nome": "Vintage",
+      "codigo": "R533",
+      "hex": "#fbd8ad",
+      "rgb": [251, 216, 173]
+    },
+    {
+      "nome": "Violoncelo",
+      "codigo": "A003",
+      "hex": "#f1e7d6",
+      "rgb": [241, 231, 214]
+    },
+    {
+      "nome": "Vitamina de Papaia",
+      "codigo": "E596",
+      "hex": "#ef8a4e",
+      "rgb": [239, 138, 78]
+    }
+  ]
+}

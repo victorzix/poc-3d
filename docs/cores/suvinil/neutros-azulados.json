@@ -1,0 +1,392 @@
+{
+  "marca": "Suvinil",
+  "familia": "Neutros Azulados",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Água da Chuva",
+      "codigo": "N736",
+      "hex": "#c0c9cc",
+      "rgb": [192, 201, 204]
+    },
+    {
+      "nome": "Agulha de Crochê",
+      "codigo": "B087",
+      "hex": "#d6cfd6",
+      "rgb": [214, 207, 214]
+    },
+    {
+      "nome": "Ar Puro",
+      "codigo": "A341",
+      "hex": "#d8dce0",
+      "rgb": [216, 220, 224]
+    },
+    {
+      "nome": "Ar Refrescante",
+      "codigo": "D522",
+      "hex": "#ebe8ea",
+      "rgb": [235, 232, 234]
+    },
+    {
+      "nome": "Aroma da Noite",
+      "codigo": "F149",
+      "hex": "#e1dbde",
+      "rgb": [225, 219, 222]
+    },
+    {
+      "nome": "Asteroide",
+      "codigo": "V027",
+      "hex": "#bac0c4",
+      "rgb": [186, 192, 196]
+    },
+    {
+      "nome": "Azaleia Branca",
+      "codigo": "R207",
+      "hex": "#e2e6ec",
+      "rgb": [226, 230, 236]
+    },
+    {
+      "nome": "Azul-Cristalino",
+      "codigo": "N711",
+      "hex": "#e7eeef",
+      "rgb": [231, 238, 239]
+    },
+    {
+      "nome": "Barra de Ferro",
+      "codigo": "J163",
+      "hex": "#979da1",
+      "rgb": [151, 157, 161]
+    },
+    {
+      "nome": "Bolo de aniversário",
+      "codigo": "N658",
+      "hex": "#c9c5ca",
+      "rgb": [201, 197, 202]
+    },
+    {
+      "nome": "Brilho Vítreo",
+      "codigo": "V028",
+      "hex": "#bcc7c6",
+      "rgb": [188, 199, 198]
+    },
+    {
+      "nome": "Brisa Fresca",
+      "codigo": "N735",
+      "hex": "#c0c7cc",
+      "rgb": [192, 199, 204]
+    },
+    {
+      "nome": "Bruma",
+      "codigo": "A400",
+      "hex": "#dbd8dc",
+      "rgb": [219, 216, 220]
+    },
+    {
+      "nome": "Calçadão de Praia",
+      "codigo": "E398",
+      "hex": "#6e737a",
+      "rgb": [110, 115, 122]
+    },
+    {
+      "nome": "Caminho de Brita",
+      "codigo": "C396",
+      "hex": "#a2aab0",
+      "rgb": [162, 170, 176]
+    },
+    {
+      "nome": "Cânhamo",
+      "codigo": "B093",
+      "hex": "#cac3c7",
+      "rgb": [202, 195, 199]
+    },
+    {
+      "nome": "Cegonha",
+      "codigo": "A401",
+      "hex": "#e9e5e9",
+      "rgb": [233, 229, 233]
+    },
+    {
+      "nome": "Chave de Fenda",
+      "codigo": "A756",
+      "hex": "#d0d4d6",
+      "rgb": [208, 212, 214]
+    },
+    {
+      "nome": "Chuva de Prata",
+      "codigo": "B086",
+      "hex": "#c5cad1",
+      "rgb": [197, 202, 209]
+    },
+    {
+      "nome": "Chuva Gelada",
+      "codigo": "C521",
+      "hex": "#dfe4e7",
+      "rgb": [223, 228, 231]
+    },
+    {
+      "nome": "Cinza-medieval",
+      "codigo": "C400",
+      "hex": "#99969b",
+      "rgb": [153, 150, 155]
+    },
+    {
+      "nome": "Conforto",
+      "codigo": "C395",
+      "hex": "#a3aeb0",
+      "rgb": [163, 174, 176]
+    },
+    {
+      "nome": "Copo-de-leite",
+      "codigo": "C207",
+      "hex": "#e4e9ec",
+      "rgb": [228, 233, 236]
+    },
+    {
+      "nome": "Cravo-branco",
+      "codigo": "A549",
+      "hex": "#eae9eb",
+      "rgb": [234, 233, 235]
+    },
+    {
+      "nome": "Dente de leite",
+      "codigo": "N532",
+      "hex": "#f4f6f8",
+      "rgb": [244, 246, 248]
+    },
+    {
+      "nome": "Dente-de-sabre",
+      "codigo": "B401",
+      "hex": "#d2ced4",
+      "rgb": [210, 206, 212]
+    },
+    {
+      "nome": "Espuma do Mar",
+      "codigo": "D521",
+      "hex": "#dee2e4",
+      "rgb": [222, 226, 228]
+    },
+    {
+      "nome": "Estanho",
+      "codigo": "D400",
+      "hex": "#88858c",
+      "rgb": [136, 133, 140]
+    },
+    {
+      "nome": "Feira de Antiguidades",
+      "codigo": "D397",
+      "hex": "#80848a",
+      "rgb": [128, 132, 138]
+    },
+    {
+      "nome": "Fio Metalizado",
+      "codigo": "B152",
+      "hex": "#caccd1",
+      "rgb": [202, 204, 209]
+    },
+    {
+      "nome": "Flor de Laranjeira",
+      "codigo": "A356",
+      "hex": "#ebe4e8",
+      "rgb": [235, 228, 232]
+    },
+    {
+      "nome": "Folha de Caderno",
+      "codigo": "D011",
+      "hex": "#d3d0d7",
+      "rgb": [211, 208, 215]
+    },
+    {
+      "nome": "Gaivota",
+      "codigo": "N531",
+      "hex": "#e5e4e8",
+      "rgb": [229, 228, 232]
+    },
+    {
+      "nome": "Garoa Fina",
+      "codigo": "N544",
+      "hex": "#c8cccd",
+      "rgb": [200, 204, 205]
+    },
+    {
+      "nome": "Gota de Orvalho",
+      "codigo": "N737",
+      "hex": "#c2caca",
+      "rgb": [194, 202, 202]
+    },
+    {
+      "nome": "Harpa",
+      "codigo": "C092",
+      "hex": "#c4babe",
+      "rgb": [196, 186, 190]
+    },
+    {
+      "nome": "Honestidade",
+      "codigo": "A396",
+      "hex": "#d6dbe0",
+      "rgb": [214, 219, 224]
+    },
+    {
+      "nome": "Incenso aromático",
+      "codigo": "N533",
+      "hex": "#c5c9cb",
+      "rgb": [197, 201, 203]
+    },
+    {
+      "nome": "Jornada Astral",
+      "codigo": "N655",
+      "hex": "#dad4d9",
+      "rgb": [218, 212, 217]
+    },
+    {
+      "nome": "Madrugada fria",
+      "codigo": "N535",
+      "hex": "#626568",
+      "rgb": [98, 101, 104]
+    },
+    {
+      "nome": "Mangaratiba",
+      "codigo": "N660",
+      "hex": "#c5c5cd",
+      "rgb": [197, 197, 205]
+    },
+    {
+      "nome": "Manhã do Ártico",
+      "codigo": "B521",
+      "hex": "#e4e8eb",
+      "rgb": [228, 232, 235]
+    },
+    {
+      "nome": "Neblina",
+      "codigo": "A080",
+      "hex": "#d2dada",
+      "rgb": [210, 218, 218]
+    },
+    {
+      "nome": "Névoa Intensa",
+      "codigo": "B756",
+      "hex": "#bdc3c7",
+      "rgb": [189, 195, 199]
+    },
+    {
+      "nome": "Orvalho do Campo",
+      "codigo": "B516",
+      "hex": "#e5eaec",
+      "rgb": [229, 234, 236]
+    },
+    {
+      "nome": "Pedra",
+      "codigo": "D395",
+      "hex": "#80898b",
+      "rgb": [128, 137, 139]
+    },
+    {
+      "nome": "Pedra Tapume",
+      "codigo": "N530",
+      "hex": "#f4f3f8",
+      "rgb": [244, 243, 248]
+    },
+    {
+      "nome": "Pelo de Coelho",
+      "codigo": "B347",
+      "hex": "#cac8cd",
+      "rgb": [202, 200, 205]
+    },
+    {
+      "nome": "Pepita de Bismuto",
+      "codigo": "C398",
+      "hex": "#adafb4",
+      "rgb": [173, 175, 180]
+    },
+    {
+      "nome": "Pluma Leve",
+      "codigo": "D519",
+      "hex": "#e0e9ec",
+      "rgb": [224, 233, 236]
+    },
+    {
+      "nome": "Pó de Grafite",
+      "codigo": "E756",
+      "hex": "#6c737b",
+      "rgb": [108, 115, 123]
+    },
+    {
+      "nome": "Prata Bali",
+      "codigo": "C756",
+      "hex": "#979da3",
+      "rgb": [151, 157, 163]
+    },
+    {
+      "nome": "Prata Pura",
+      "codigo": "B011",
+      "hex": "#d2d1d5",
+      "rgb": [210, 209, 213]
+    },
+    {
+      "nome": "Presente-surpresa",
+      "codigo": "F021",
+      "hex": "#dde0e3",
+      "rgb": [221, 224, 227]
+    },
+    {
+      "nome": "Quarteirão de casa",
+      "codigo": "N734",
+      "hex": "#c4c7ce",
+      "rgb": [196, 199, 206]
+    },
+    {
+      "nome": "Selva de concreto",
+      "codigo": "N541",
+      "hex": "#8f979a",
+      "rgb": [143, 151, 154]
+    },
+    {
+      "nome": "Taça Real",
+      "codigo": "E395",
+      "hex": "#6e7678",
+      "rgb": [110, 118, 120]
+    },
+    {
+      "nome": "Tempestade de verão",
+      "codigo": "N534",
+      "hex": "#787b7e",
+      "rgb": [120, 123, 126]
+    },
+    {
+      "nome": "Titânio",
+      "codigo": "P157",
+      "hex": "#66686d",
+      "rgb": [102, 104, 109]
+    },
+    {
+      "nome": "Toalha de Mesa",
+      "codigo": "B153",
+      "hex": "#c4c0c5",
+      "rgb": [196, 192, 197]
+    },
+    {
+      "nome": "Tricoline Cinza",
+      "codigo": "N659",
+      "hex": "#c4c1c9",
+      "rgb": [196, 193, 201]
+    },
+    {
+      "nome": "Trovão",
+      "codigo": "E400",
+      "hex": "#77737a",
+      "rgb": [119, 115, 122]
+    },
+    {
+      "nome": "Vapor de Água",
+      "codigo": "B397",
+      "hex": "#bfc4c8",
+      "rgb": [191, 196, 200]
+    },
+    {
+      "nome": "Vento Gélido",
+      "codigo": "B395",
+      "hex": "#bac3c6",
+      "rgb": [186, 195, 198]
+    }
+  ]
+}

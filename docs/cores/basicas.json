@@ -1,0 +1,174 @@
+{
+  "fonte": "css",
+  "descricao": "Cores básicas de uso geral (CSS named colors). Valem só para nomes genéricos, sem marca.",
+  "cores": [
+    {
+      "nome": "preto",
+      "nomeEn": "black",
+      "hex": "#000000",
+      "rgb": [0, 0, 0]
+    },
+    {
+      "nome": "branco",
+      "nomeEn": "white",
+      "hex": "#ffffff",
+      "rgb": [255, 255, 255]
+    },
+    {
+      "nome": "vermelho",
+      "nomeEn": "red",
+      "hex": "#ff0000",
+      "rgb": [255, 0, 0]
+    },
+    {
+      "nome": "verde",
+      "nomeEn": "green",
+      "hex": "#008000",
+      "rgb": [0, 128, 0]
+    },
+    {
+      "nome": "verde-limão",
+      "nomeEn": "lime",
+      "hex": "#00ff00",
+      "rgb": [0, 255, 0]
+    },
+    {
+      "nome": "verde-escuro",
+      "nomeEn": "darkgreen",
+      "hex": "#006400",
+      "rgb": [0, 100, 0]
+    },
+    {
+      "nome": "azul",
+      "nomeEn": "blue",
+      "hex": "#0000ff",
+      "rgb": [0, 0, 255]
+    },
+    {
+      "nome": "azul-marinho",
+      "nomeEn": "navy",
+      "hex": "#000080",
+      "rgb": [0, 0, 128]
+    },
+    {
+      "nome": "azul-claro",
+      "nomeEn": "lightblue",
+      "hex": "#add8e6",
+      "rgb": [173, 216, 230]
+    },
+    {
+      "nome": "azul-celeste",
+      "nomeEn": "skyblue",
+      "hex": "#87ceeb",
+      "rgb": [135, 206, 235]
+    },
+    {
+      "nome": "amarelo",
+      "nomeEn": "yellow",
+      "hex": "#ffff00",
+      "rgb": [255, 255, 0]
+    },
+    {
+      "nome": "laranja",
+      "nomeEn": "orange",
+      "hex": "#ffa500",
+      "rgb": [255, 165, 0]
+    },
+    {
+      "nome": "roxo",
+      "nomeEn": "purple",
+      "hex": "#800080",
+      "rgb": [128, 0, 128]
+    },
+    {
+      "nome": "violeta",
+      "nomeEn": "violet",
+      "hex": "#ee82ee",
+      "rgb": [238, 130, 238]
+    },
+    {
+      "nome": "rosa",
+      "nomeEn": "pink",
+      "hex": "#ffc0cb",
+      "rgb": [255, 192, 203]
+    },
+    {
+      "nome": "marrom",
+      "nomeEn": "brown",
+      "hex": "#a52a2a",
+      "rgb": [165, 42, 42]
+    },
+    {
+      "nome": "cinza",
+      "nomeEn": "gray",
+      "hex": "#808080",
+      "rgb": [128, 128, 128]
+    },
+    {
+      "nome": "cinza-claro",
+      "nomeEn": "lightgray",
+      "hex": "#d3d3d3",
+      "rgb": [211, 211, 211]
+    },
+    {
+      "nome": "ciano",
+      "nomeEn": "cyan",
+      "hex": "#00ffff",
+      "rgb": [0, 255, 255]
+    },
+    {
+      "nome": "magenta",
+      "nomeEn": "magenta",
+      "hex": "#ff00ff",
+      "rgb": [255, 0, 255]
+    },
+    {
+      "nome": "bege",
+      "nomeEn": "beige",
+      "hex": "#f5f5dc",
+      "rgb": [245, 245, 220]
+    },
+    {
+      "nome": "dourado",
+      "nomeEn": "gold",
+      "hex": "#ffd700",
+      "rgb": [255, 215, 0]
+    },
+    {
+      "nome": "prata",
+      "nomeEn": "silver",
+      "hex": "#c0c0c0",
+      "rgb": [192, 192, 192]
+    },
+    {
+      "nome": "turquesa",
+      "nomeEn": "turquoise",
+      "hex": "#40e0d0",
+      "rgb": [64, 224, 208]
+    },
+    {
+      "nome": "salmão",
+      "nomeEn": "salmon",
+      "hex": "#fa8072",
+      "rgb": [250, 128, 114]
+    },
+    {
+      "nome": "oliva",
+      "nomeEn": "olive",
+      "hex": "#808000",
+      "rgb": [128, 128, 0]
+    },
+    {
+      "nome": "lavanda",
+      "nomeEn": "lavender",
+      "hex": "#e6e6fa",
+      "rgb": [230, 230, 250]
+    },
+    {
+      "nome": "marfim",
+      "nomeEn": "ivory",
+      "hex": "#fffff0",
+      "rgb": [255, 255, 240]
+    }
+  ]
+}

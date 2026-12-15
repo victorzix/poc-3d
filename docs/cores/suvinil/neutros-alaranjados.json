@@ -1,0 +1,392 @@
+{
+  "marca": "Suvinil",
+  "familia": "Neutros Alaranjados",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Açúcar Cristal",
+      "codigo": "A204",
+      "hex": "#eae8e3",
+      "rgb": [234, 232, 227]
+    },
+    {
+      "nome": "Algodão Egípcio",
+      "codigo": "F100",
+      "hex": "#eae3d5",
+      "rgb": [234, 227, 213]
+    },
+    {
+      "nome": "Andiroba",
+      "codigo": "C373",
+      "hex": "#cac1b8",
+      "rgb": [202, 193, 184]
+    },
+    {
+      "nome": "Areia do Deserto",
+      "codigo": "B166",
+      "hex": "#e3dacd",
+      "rgb": [227, 218, 205]
+    },
+    {
+      "nome": "Arrepio",
+      "codigo": "B503",
+      "hex": "#f4ede8",
+      "rgb": [244, 237, 232]
+    },
+    {
+      "nome": "Bailarina",
+      "codigo": "C174",
+      "hex": "#c3aca3",
+      "rgb": [195, 172, 163]
+    },
+    {
+      "nome": "Balé Chinês",
+      "codigo": "B504",
+      "hex": "#efe9e2",
+      "rgb": [239, 233, 226]
+    },
+    {
+      "nome": "Berço",
+      "codigo": "A154",
+      "hex": "#e5e2db",
+      "rgb": [229, 226, 219]
+    },
+    {
+      "nome": "Biscoito Caseiro",
+      "codigo": "A093",
+      "hex": "#ded8d4",
+      "rgb": [222, 216, 212]
+    },
+    {
+      "nome": "Bolero",
+      "codigo": "X066",
+      "hex": "#c1aea8",
+      "rgb": [193, 174, 168]
+    },
+    {
+      "nome": "Brilho de Estrela",
+      "codigo": "A175",
+      "hex": "#e6e1db",
+      "rgb": [230, 225, 219]
+    },
+    {
+      "nome": "Broto de Feijão",
+      "codigo": "B165",
+      "hex": "#d0cac1",
+      "rgb": [208, 202, 193]
+    },
+    {
+      "nome": "Cadeira de Balanço",
+      "codigo": "D373",
+      "hex": "#aa9c92",
+      "rgb": [170, 156, 146]
+    },
+    {
+      "nome": "Cais do Porto",
+      "codigo": "E167",
+      "hex": "#756558",
+      "rgb": [117, 101, 88]
+    },
+    {
+      "nome": "Cajuzinho",
+      "codigo": "N152",
+      "hex": "#8d7d73",
+      "rgb": [141, 125, 115]
+    },
+    {
+      "nome": "Camurça",
+      "codigo": "RM005",
+      "hex": "#ccb997",
+      "rgb": [204, 185, 151]
+    },
+    {
+      "nome": "Casamento",
+      "codigo": "A201",
+      "hex": "#f0e9e4",
+      "rgb": [240, 233, 228]
+    },
+    {
+      "nome": "Castanha-do-pará",
+      "codigo": "E172",
+      "hex": "#92725d",
+      "rgb": [146, 114, 93]
+    },
+    {
+      "nome": "Cevada",
+      "codigo": "H152",
+      "hex": "#cfc3bd",
+      "rgb": [207, 195, 189]
+    },
+    {
+      "nome": "Chão Batido",
+      "codigo": "B371",
+      "hex": "#c6b2a8",
+      "rgb": [198, 178, 168]
+    },
+    {
+      "nome": "Cimento Moderno",
+      "codigo": "E753",
+      "hex": "#857e7a",
+      "rgb": [133, 126, 122]
+    },
+    {
+      "nome": "Cocada",
+      "codigo": "B378",
+      "hex": "#d7c8b1",
+      "rgb": [215, 200, 177]
+    },
+    {
+      "nome": "Colher de Pau",
+      "codigo": "K154",
+      "hex": "#8c7f6f",
+      "rgb": [140, 127, 111]
+    },
+    {
+      "nome": "Cordilheira dos Andes",
+      "codigo": "F108",
+      "hex": "#edeae0",
+      "rgb": [237, 234, 224]
+    },
+    {
+      "nome": "Coreto na Praça",
+      "codigo": "J152",
+      "hex": "#a4958c",
+      "rgb": [164, 149, 140]
+    },
+    {
+      "nome": "Cortiça",
+      "codigo": "B167",
+      "hex": "#cbbca8",
+      "rgb": [203, 188, 168]
+    },
+    {
+      "nome": "Creme Escocês",
+      "codigo": "C374",
+      "hex": "#c0b5ad",
+      "rgb": [192, 181, 173]
+    },
+    {
+      "nome": "Doce de Leite",
+      "codigo": "C166",
+      "hex": "#d4c8b6",
+      "rgb": [212, 200, 182]
+    },
+    {
+      "nome": "Floco de Neve",
+      "codigo": "N522",
+      "hex": "#f5f5f5",
+      "rgb": [245, 245, 245]
+    },
+    {
+      "nome": "Flor da Paz",
+      "codigo": "N650",
+      "hex": "#dad1cd",
+      "rgb": [218, 209, 205]
+    },
+    {
+      "nome": "Flor de Cerejeira",
+      "codigo": "A704",
+      "hex": "#c4b2ae",
+      "rgb": [196, 178, 174]
+    },
+    {
+      "nome": "Funghi",
+      "codigo": "E710",
+      "hex": "#7b6859",
+      "rgb": [123, 104, 89]
+    },
+    {
+      "nome": "Gelo Seco",
+      "codigo": "A508",
+      "hex": "#ede9e1",
+      "rgb": [237, 233, 225]
+    },
+    {
+      "nome": "Granizo",
+      "codigo": "C380",
+      "hex": "#b6b2ad",
+      "rgb": [182, 178, 173]
+    },
+    {
+      "nome": "Inverno Gelado",
+      "codigo": "B729",
+      "hex": "#d1c9b9",
+      "rgb": [209, 201, 185]
+    },
+    {
+      "nome": "Lebre",
+      "codigo": "J108",
+      "hex": "#bfad9d",
+      "rgb": [191, 173, 157]
+    },
+    {
+      "nome": "Luar",
+      "codigo": "A092",
+      "hex": "#e2dcd6",
+      "rgb": [226, 220, 214]
+    },
+    {
+      "nome": "Lugar Comum",
+      "codigo": "A534",
+      "hex": "#f3ebdf",
+      "rgb": [243, 235, 223]
+    },
+    {
+      "nome": "Mesa de Bar",
+      "codigo": "S152",
+      "hex": "#bdb0aa",
+      "rgb": [189, 176, 170]
+    },
+    {
+      "nome": "Metrópole",
+      "codigo": "F106",
+      "hex": "#e4ddcf",
+      "rgb": [228, 221, 207]
+    },
+    {
+      "nome": "Mimo",
+      "codigo": "A532",
+      "hex": "#f3eadd",
+      "rgb": [243, 234, 221]
+    },
+    {
+      "nome": "Montanhas Rochosas",
+      "codigo": "A147",
+      "hex": "#ede7d9",
+      "rgb": [237, 231, 217]
+    },
+    {
+      "nome": "Nata",
+      "codigo": "A524",
+      "hex": "#f0ece8",
+      "rgb": [240, 236, 232]
+    },
+    {
+      "nome": "Nata Fresca",
+      "codigo": "E204",
+      "hex": "#f1e9e1",
+      "rgb": [241, 233, 225]
+    },
+    {
+      "nome": "Ninho",
+      "codigo": "C378",
+      "hex": "#c7b59c",
+      "rgb": [199, 181, 156]
+    },
+    {
+      "nome": "Noz-moscada",
+      "codigo": "D173",
+      "hex": "#c3a993",
+      "rgb": [195, 169, 147]
+    },
+    {
+      "nome": "Nuvem de Papel",
+      "codigo": "A526",
+      "hex": "#f1efeb",
+      "rgb": [241, 239, 235]
+    },
+    {
+      "nome": "Ovelha",
+      "codigo": "C164",
+      "hex": "#c5bfb3",
+      "rgb": [197, 191, 179]
+    },
+    {
+      "nome": "Papel Picado",
+      "codigo": "B148",
+      "hex": "#d8d3ca",
+      "rgb": [216, 211, 202]
+    },
+    {
+      "nome": "Papiro Egípcio",
+      "codigo": "N656",
+      "hex": "#cac2bf",
+      "rgb": [202, 194, 191]
+    },
+    {
+      "nome": "Patins",
+      "codigo": "N651",
+      "hex": "#d8d0ce",
+      "rgb": [216, 208, 206]
+    },
+    {
+      "nome": "Paturi",
+      "codigo": "C711",
+      "hex": "#b6a798",
+      "rgb": [182, 167, 152]
+    },
+    {
+      "nome": "Pedreira",
+      "codigo": "B368",
+      "hex": "#cbc0be",
+      "rgb": [203, 192, 190]
+    },
+    {
+      "nome": "Ponte Pênsil",
+      "codigo": "E165",
+      "hex": "#928880",
+      "rgb": [146, 136, 128]
+    },
+    {
+      "nome": "Puma",
+      "codigo": "B711",
+      "hex": "#d3c9bb",
+      "rgb": [211, 201, 187]
+    },
+    {
+      "nome": "Reco-reco",
+      "codigo": "B154",
+      "hex": "#cfc9c5",
+      "rgb": [207, 201, 197]
+    },
+    {
+      "nome": "Shimeji",
+      "codigo": "N521",
+      "hex": "#746b68",
+      "rgb": [116, 107, 104]
+    },
+    {
+      "nome": "Silêncio da Manhã",
+      "codigo": "A533",
+      "hex": "#f2ece4",
+      "rgb": [242, 236, 228]
+    },
+    {
+      "nome": "Sofá Aveludado",
+      "codigo": "C710",
+      "hex": "#c4b6a8",
+      "rgb": [196, 182, 168]
+    },
+    {
+      "nome": "Sopro",
+      "codigo": "B502",
+      "hex": "#f0ebe8",
+      "rgb": [240, 235, 232]
+    },
+    {
+      "nome": "Tapete de Juta",
+      "codigo": "C147",
+      "hex": "#d5cec2",
+      "rgb": [213, 206, 194]
+    },
+    {
+      "nome": "Tempestade",
+      "codigo": "D177",
+      "hex": "#c0afad",
+      "rgb": [192, 175, 173]
+    },
+    {
+      "nome": "Tempestade no Mar",
+      "codigo": "R526",
+      "hex": "#c7c7c4",
+      "rgb": [199, 199, 196]
+    },
+    {
+      "nome": "Tiramisu",
+      "codigo": "A165",
+      "hex": "#e3dbd3",
+      "rgb": [227, 219, 211]
+    }
+  ]
+}

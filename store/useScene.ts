@@ -3,15 +3,19 @@ import { persist } from "zustand/middleware";
 import { resizeRoom, stretchWalls, type Anchor, type RoomAnchor } from "@/lib/stretch";
 import { alignEnds, autoRooms, canMerge, cleanDuplicates, dropRooms, pruneGhostRooms, roomGeom, roomWalls, wallCovered, wallRooms } from "@/lib/planar";
 import type { DimSize, Unit } from "@/lib/dims";
+import { HEX_RE, MAX_ACOES, MAX_ALVOS, type Action, type Target } from "@/lib/ai/types";
+import { applyMaterialTargets, describeCounts, normalizeMaterial, type Material } from "@/lib/material";
 import { DEFAULT_CAM2D, DEFAULT_CAM3D, d3ToPlan, planTo3d, validCam2d, validCam3d, type Cam2d, type Cam3d } from "@/lib/cam";
 
 // Unidade: 1 unidade three = 1 cm. Tudo inteiro.
 export type Pt = { x: number; z: number };
-export type Item = { id: string; position: [number, number, number]; locked?: boolean };
-export type Wall = { id: string; a: Pt; b: Pt; espessura: number; altura: number; roomId?: string; locked?: boolean };
+// material: aparência (cor ou textura, ver lib/material.ts). `cor` (parede/item) e `pisoCor` (cômodo) são o formato
+// legado e continuam válidos: lê-se sempre via getMaterial(). Tudo opcional, então cenas antigas seguem válidas sem migração.
+export type Item = { id: string; position: [number, number, number]; locked?: boolean; cor?: string; material?: Material };
+export type Wall = { id: string; a: Pt; b: Pt; espessura: number; altura: number; roomId?: string; locked?: boolean; cor?: string; material?: Material };
 // Cômodo = nome, cor, vínculo de grupo (walls com roomId) e seed (ponto dentro do vão interno).
 // O piso é a face do grafo de paredes que contém o seed (lib/planar.ts).
-export type Room = { id: string; nome: string; pisoCor: string; seed: Pt; locked?: boolean };
+export type Room = { id: string; nome: string; pisoCor: string; seed: Pt; locked?: boolean; material?: Material };
 // Vão interno (cm): x,z = canto superior esquerdo.
 export type RoomRect = { x: number; z: number; l: number; c: number };
 export const PISOS = [
@@ -127,6 +131,11 @@ type State = {
   removeWall: (id: string) => void;
   mergeWalls: (idA: string, idB: string) => void;
   stretchSelected: (length: number, anchor: Anchor) => void;
+  // Aplica/remove material (null) da seleção atual (UI manual). Cadeado não impede: protege geometria, não aparência. 1 passo de undo.
+  setMaterial: (material: Material | null) => void;
+  // Aplica ações vindas da IA (dados). Revalida tipo, hex e ids existentes; o que não existe é ignorado com notice.
+  // Tudo em um único set = 1 passo de undo. Devolve o resumo para o chat (ou null se nada mudou).
+  applyAiActions: (actions: Action[]) => string | null;
 };
 
 // Estado do cadeado da seleção: todos travados / nenhum / misto.
@@ -308,7 +317,16 @@ export const useScene = create<State>()(
             roomDraft: null,
           };
         }),
-      updateRoom: (id, patch) => set((s) => ({ rooms: s.rooms.map((r) => (r.id === id ? { ...r, ...patch } : r)) })),
+      // trocar pisoCor à mão substitui o material (senão uma textura antiga continuaria valendo)
+      updateRoom: (id, patch) =>
+        set((s) => ({
+          rooms: s.rooms.map((r) => {
+            if (r.id !== id) return r;
+            const { material: _m, ...rest } = r;
+            void _m;
+            return "pisoCor" in patch ? { ...rest, ...patch } : { ...r, ...patch };
+          }),
+        })),
       // Edita o cômodo em 1 passo (1 undo). Âncora = lado/centro que fica parado (padrão: topo-esquerda).
       // Retângulo com 4 paredes exclusivas: l/c/t reposicionam as 4 paredes (t muda as linhas de centro, não o vão).
       // Demais retângulos (paredes compartilhadas/extras): l/c usam lib/stretch.ts (resizeRoom); se não der, só aviso.
@@ -415,6 +433,36 @@ export const useScene = create<State>()(
         if (!r.ok) s.setNotice(r.reason);
         else set(tidyRooms(r.rooms, r.walls));
       },
+      setMaterial: (material) => {
+        const s = useScene.getState();
+        const m = material === null ? null : normalizeMaterial(material);
+        if (material !== null && !m) return;
+        const targets: Target[] = s.selected.map((x) => ({ id: x.id, kind: x.kind }));
+        const r = applyMaterialTargets(s, targets, m, PISOS[0].cor);
+        set({ items: r.items, walls: r.walls, rooms: r.rooms });
+      },
+      applyAiActions: (actions) => {
+        const s = useScene.getState();
+        let d = { items: s.items, walls: s.walls, rooms: s.rooms };
+        const parts: string[] = [];
+        let ignored = 0;
+        for (const a of actions.slice(0, MAX_ACOES)) {
+          const m = a && a.type === "aplicar_material" ? normalizeMaterial(a.material) : null;
+          if (!m || !Array.isArray(a.alvos)) {
+            ignored++;
+            continue;
+          }
+          // ids revalidados: applyMaterialTargets só toca no que existe (o resto conta como ignorado)
+          const r = applyMaterialTargets(d, a.alvos.slice(0, MAX_ALVOS), m, PISOS[0].cor);
+          ignored += r.ignored;
+          d = { items: r.items, walls: r.walls, rooms: r.rooms };
+          const what = describeCounts(r.counts);
+          if (what) parts.push(`Apliquei ${m.tipo === "cor" ? `cor ${m.cor}` : "textura"} em ${what}`);
+        }
+        if (parts.length) set(d); // 1 set = 1 passo de undo
+        if (ignored) s.setNotice(`IA: ${ignored} alvo(s)/ação(ões) ignorado(s) (inexistente ou inválido)`);
+        return parts.length ? parts.join("; ") + (ignored ? ` (${ignored} ignorado(s))` : "") : null;
+      },
       removeWall: (id) =>
         set((s) => {
           const walls = s.walls.filter((w) => w.id !== id);
@@ -423,7 +471,7 @@ export const useScene = create<State>()(
     }),
     {
       name: "td-scene",
-      version: 5, // v1-v4 descartados (v5: cômodo com seed)
+      version: 5, // v1-v4 descartados (v5: cômodo com seed). `cor` e `material` são opcionais: NÃO subir a versão (migrate descarta a cena)
       // cam2d/cam3d/view/showDims/unit são opcionais (sem subir a versão): ausentes ou inválidos = padrão
       partialize: (s) => ({ items: s.items, walls: s.walls, rooms: s.rooms, gridSnap: s.gridSnap, view: s.view, cam2d: s.cam2d, cam3d: s.cam3d, showDims: s.showDims, unit: s.unit, dimSize: s.dimSize }),
       merge: (p, cur) => {
@@ -468,7 +516,21 @@ function parseScene(raw: unknown): Partial<State> | string {
     if (!w || !str(w.id) || !uniq(w.id) || !pt(w.a) || !pt(w.b) || !num(w.espessura) || !(w.espessura > 0) || !num(w.altura) || !(w.altura > 0)) return "Parede inválida";
   for (const r of rooms as Room[])
     if (!r || !str(r.id) || !uniq(r.id) || typeof r.nome !== "string" || typeof r.pisoCor !== "string" || !pt(r.seed)) return "Cômodo inválido";
-  const out: Partial<State> = { items: items as Item[], walls: walls as Wall[], rooms: rooms as Room[] };
+  // cor e material são opcionais: inválidos são descartados (a cena continua carregando); material é normalizado
+  const okLook = <T extends { cor?: string; material?: Material }>(o: T): T => {
+    const { cor, material, ...rest } = o;
+    const out: Record<string, unknown> = rest;
+    if (typeof cor === "string" && HEX_RE.test(cor)) out.cor = cor;
+    const m = normalizeMaterial(material);
+    if (m) out.material = m;
+    return out as T;
+  };
+  const okRoom = (r: Room): Room => {
+    const { material, ...rest } = r;
+    const m = normalizeMaterial(material);
+    return m ? { ...rest, material: m } : rest;
+  };
+  const out: Partial<State> = { items: (items as Item[]).map(okLook), walls: (walls as Wall[]).map(okLook), rooms: (rooms as Room[]).map(okRoom) };
   if (num(st.gridSnap) && st.gridSnap > 0) out.gridSnap = st.gridSnap;
   if (st.unit === "cm" || st.unit === "m") out.unit = st.unit;
   if (typeof st.showDims === "boolean") out.showDims = st.showDims;

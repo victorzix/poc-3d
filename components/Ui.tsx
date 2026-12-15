@@ -5,7 +5,58 @@ import { canMerge, fmtN, m2, roomGeom, roomWalls, wallPolys, wallRooms } from "@
 import { parallelInfo, type Anchor, type RoomAnchor } from "@/lib/stretch";
 import { frameSelection } from "@/lib/frame";
 import { summarize, summaryLines } from "@/lib/measure";
-import { PISOS, lockState, sceneJson, useScene, wallLength } from "@/store/useScene";
+import { getMaterial } from "@/lib/material";
+import { ColorPicker } from "./ColorPicker";
+import { lockState, sceneJson, useScene, wallLength } from "@/store/useScene";
+
+// Paleta simples de cores para paredes/itens (mesmo padrão dos pisos). Cadeado não impede alterar a aparência.
+const CORES = [
+  { nome: "Branco", cor: "#f5f5f4" },
+  { nome: "Cinza", cor: "#9ca3af" },
+  { nome: "Preto", cor: "#262626" },
+  { nome: "Vermelho", cor: "#c0392b" },
+  { nome: "Laranja", cor: "#e67e22" },
+  { nome: "Amarelo", cor: "#f1c40f" },
+  { nome: "Verde", cor: "#27ae60" },
+  { nome: "Azul petróleo", cor: "#1f6f78" },
+  { nome: "Azul", cor: "#2980b9" },
+  { nome: "Roxo", cor: "#8e44ad" },
+  { nome: "Rosa", cor: "#e84393" },
+  { nome: "Bege", cor: "#e8d8b9" },
+];
+
+// Seletor de material da seleção. Hoje só cores lisas.
+// FUTURO: aqui entra o seletor de texturas (biblioteca/upload) chamando setMaterial({ tipo: "textura", ref, escala }).
+// cor lisa atual (textura = nenhuma cor)
+const curCor = (e: Parameters<typeof getMaterial>[0]) => {
+  const m = getMaterial(e);
+  return m?.tipo === "cor" ? m.cor : null;
+};
+
+// Cor da seleção atual: uma cor, "misto" (materiais diferentes) ou nenhuma/textura.
+function MaterialPicker() {
+  const setMaterial = useScene((s) => s.setMaterial);
+  const setDragging = useScene((s) => s.setDragging);
+  const cur = useScene((s) => {
+    const all = [...s.items, ...s.walls, ...s.rooms];
+    const keys = s.selected.map((x) => {
+      const e = all.find((o) => o.id === x.id);
+      return e ? (curCor(e) ?? "") : "";
+    });
+    return keys.length && keys.every((k) => k === keys[0]) ? keys[0] : keys.length ? "\0mixed" : "";
+  });
+  return (
+    <ColorPicker
+      value={cur && cur !== "\0mixed" ? cur : null}
+      mixed={cur === "\0mixed"}
+      swatches={CORES}
+      onApply={(cor) => setMaterial({ tipo: "cor", cor })}
+      onRemove={() => setMaterial(null)}
+      onInteractionStart={() => setDragging(true)}
+      onInteractionEnd={() => setDragging(false)}
+    />
+  );
+}
 
 const btn = (on: boolean) =>
   `rounded px-3 py-1.5 text-sm font-medium shadow ${on ? "bg-blue-600 text-white" : "bg-white text-neutral-900 hover:bg-neutral-100"}`;
@@ -395,6 +446,7 @@ export default function Ui() {
               <div className="text-xs text-neutral-700">Mantém a ponta escolhida. Paredes e cômodos colados acompanham.</div>
             </div>
           )}
+          <MaterialPicker />
           <LockButton />
           <FrameButton />
           <button className="w-full rounded bg-red-600 py-1.5 text-sm text-white" onClick={removeSelected}>
@@ -406,6 +458,7 @@ export default function Ui() {
       {item && (
         <div className="absolute right-3 top-3 w-64 space-y-3 rounded bg-white p-3 text-neutral-900 shadow">
           <div className="text-sm font-semibold text-neutral-900">Item selecionado</div>
+          <MaterialPicker />
           <LockButton />
           <FrameButton />
           <button className="w-full rounded bg-red-600 py-1.5 text-sm text-white" onClick={removeSelected}>
@@ -475,18 +528,7 @@ export default function Ui() {
               {sharedN > 0 && <div className="text-xs text-neutral-700">Paredes compartilhadas com outro cômodo ({sharedN}): altura e espessura valem só para as exclusivas.</div>}
             </>
           )}
-          <div className="flex gap-1.5">
-            {PISOS.map((p) => (
-              <button
-                key={p.cor}
-                title={p.nome}
-                aria-label={p.nome}
-                onClick={() => updateRoom(room.id, { pisoCor: p.cor })}
-                className={`h-7 w-7 rounded border-2 ${room.pisoCor === p.cor ? "border-blue-600" : "border-neutral-400"}`}
-                style={{ background: p.cor }}
-              />
-            ))}
-          </div>
+          <MaterialPicker />
           {sharedN > 0 && <div className="text-xs text-neutral-700">Remover mantém as {sharedN} parede(s) compartilhada(s); só as exclusivas saem.</div>}
           <button className="w-full rounded bg-red-600 py-1.5 text-sm text-white" onClick={() => removeRoom(room.id)}>
             Remover (Delete)
@@ -503,6 +545,7 @@ export default function Ui() {
           <Num label="Comprimento" disabled={!!wall.locked} value={len} onCommit={setLength} />
           <Num label="Espessura" value={wall.espessura} onCommit={(n) => updateWall(wall.id, { espessura: n })} />
           <Num label="Altura" value={wall.altura} onCommit={(n) => updateWall(wall.id, { altura: n })} />
+          <MaterialPicker />
           <button className="w-full rounded bg-red-600 py-1.5 text-sm text-white" onClick={() => removeWall(wall.id)}>
             Remover (Delete)
           </button>

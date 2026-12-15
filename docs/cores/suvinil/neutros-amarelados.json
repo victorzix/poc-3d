@@ -1,0 +1,392 @@
+{
+  "marca": "Suvinil",
+  "familia": "Neutros Amarelados",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Acrópole",
+      "codigo": "D145",
+      "hex": "#a3a390",
+      "rgb": [163, 163, 144]
+    },
+    {
+      "nome": "Açúcar Cristal",
+      "codigo": "A204",
+      "hex": "#eae8e3",
+      "rgb": [234, 232, 227]
+    },
+    {
+      "nome": "Água Pura",
+      "codigo": "B206",
+      "hex": "#e8eae3",
+      "rgb": [232, 234, 227]
+    },
+    {
+      "nome": "Areia de rio",
+      "codigo": "N816",
+      "hex": "#c3cac1",
+      "rgb": [195, 202, 193]
+    },
+    {
+      "nome": "Banheira de Espuma",
+      "codigo": "N567",
+      "hex": "#f7f9f1",
+      "rgb": [247, 249, 241]
+    },
+    {
+      "nome": "Bronze Envelhecido",
+      "codigo": "P733",
+      "hex": "#796d5c",
+      "rgb": [121, 109, 92]
+    },
+    {
+      "nome": "Calopsita",
+      "codigo": "A014",
+      "hex": "#dbdad7",
+      "rgb": [219, 218, 215]
+    },
+    {
+      "nome": "Caminho de Gelo",
+      "codigo": "B517",
+      "hex": "#e5ebe6",
+      "rgb": [229, 235, 230]
+    },
+    {
+      "nome": "Cavalo-marinho",
+      "codigo": "E378",
+      "hex": "#b3a48f",
+      "rgb": [179, 164, 143]
+    },
+    {
+      "nome": "Cerâmica queimada",
+      "codigo": "N820",
+      "hex": "#c8cabd",
+      "rgb": [200, 202, 189]
+    },
+    {
+      "nome": "Chalé no Campo",
+      "codigo": "E380",
+      "hex": "#847f77",
+      "rgb": [132, 127, 119]
+    },
+    {
+      "nome": "Cinza Estaiada",
+      "codigo": "N568",
+      "hex": "#7a7c77",
+      "rgb": [122, 124, 119]
+    },
+    {
+      "nome": "Cinza-urbano",
+      "codigo": "C163",
+      "hex": "#b9b6ac",
+      "rgb": [185, 182, 172]
+    },
+    {
+      "nome": "Cinzas vulcânicas",
+      "codigo": "N818",
+      "hex": "#c6cabf",
+      "rgb": [198, 202, 191]
+    },
+    {
+      "nome": "Coleirinho",
+      "codigo": "D388",
+      "hex": "#8b8f88",
+      "rgb": [139, 143, 136]
+    },
+    {
+      "nome": "Cosmos",
+      "codigo": "P380",
+      "hex": "#6e685e",
+      "rgb": [110, 104, 94]
+    },
+    {
+      "nome": "Cristal de Pirita",
+      "codigo": "C142",
+      "hex": "#cbc1a6",
+      "rgb": [203, 193, 166]
+    },
+    {
+      "nome": "Crômio",
+      "codigo": "B161",
+      "hex": "#d1d0ca",
+      "rgb": [209, 208, 202]
+    },
+    {
+      "nome": "Dente-de-leão",
+      "codigo": "A018",
+      "hex": "#e3e5d1",
+      "rgb": [227, 229, 209]
+    },
+    {
+      "nome": "Destino",
+      "codigo": "Z057",
+      "hex": "#d6ddd2",
+      "rgb": [214, 221, 210]
+    },
+    {
+      "nome": "Elefante",
+      "codigo": "D161",
+      "hex": "#a2a29d",
+      "rgb": [162, 162, 157]
+    },
+    {
+      "nome": "Espuma de Baunilha",
+      "codigo": "B508",
+      "hex": "#f3f1e5",
+      "rgb": [243, 241, 229]
+    },
+    {
+      "nome": "Espuma Gelada",
+      "codigo": "A146",
+      "hex": "#d9d8cf",
+      "rgb": [217, 216, 207]
+    },
+    {
+      "nome": "Esqui na Neve",
+      "codigo": "A521",
+      "hex": "#e9ebe8",
+      "rgb": [233, 235, 232]
+    },
+    {
+      "nome": "Frescor da Natureza",
+      "codigo": "F050",
+      "hex": "#d8e1d6",
+      "rgb": [216, 225, 214]
+    },
+    {
+      "nome": "Galho Seco",
+      "codigo": "C379",
+      "hex": "#b9af9c",
+      "rgb": [185, 175, 156]
+    },
+    {
+      "nome": "Gelo",
+      "codigo": "RM012",
+      "hex": "#e6eae1",
+      "rgb": [230, 234, 225]
+    },
+    {
+      "nome": "Harpia",
+      "codigo": "L046",
+      "hex": "#61695e",
+      "rgb": [97, 105, 94]
+    },
+    {
+      "nome": "Inox",
+      "codigo": "C388",
+      "hex": "#a6aaa5",
+      "rgb": [166, 170, 165]
+    },
+    {
+      "nome": "Iogurte Natural",
+      "codigo": "P204",
+      "hex": "#ebede5",
+      "rgb": [235, 237, 229]
+    },
+    {
+      "nome": "Lamparina",
+      "codigo": "V100",
+      "hex": "#d7cdb8",
+      "rgb": [215, 205, 184]
+    },
+    {
+      "nome": "Lenda do Deserto",
+      "codigo": "D508",
+      "hex": "#ede8d6",
+      "rgb": [237, 232, 214]
+    },
+    {
+      "nome": "Linho do Oriente",
+      "codigo": "C282",
+      "hex": "#c1b39a",
+      "rgb": [193, 179, 154]
+    },
+    {
+      "nome": "Lua de Cristal",
+      "codigo": "N517",
+      "hex": "#fbfaef",
+      "rgb": [251, 250, 239]
+    },
+    {
+      "nome": "Lua de Inverno",
+      "codigo": "N815",
+      "hex": "#c3c9c3",
+      "rgb": [195, 201, 195]
+    },
+    {
+      "nome": "Lua Minguante",
+      "codigo": "F103",
+      "hex": "#e6e3d8",
+      "rgb": [230, 227, 216]
+    },
+    {
+      "nome": "Mármore",
+      "codigo": "B163",
+      "hex": "#c8c5ba",
+      "rgb": [200, 197, 186]
+    },
+    {
+      "nome": "Nanquim",
+      "codigo": "E161",
+      "hex": "#898b88",
+      "rgb": [137, 139, 136]
+    },
+    {
+      "nome": "Ouro Branco",
+      "codigo": "A162",
+      "hex": "#dad8d0",
+      "rgb": [218, 216, 208]
+    },
+    {
+      "nome": "Papel de Presente",
+      "codigo": "B208",
+      "hex": "#eae9e2",
+      "rgb": [234, 233, 226]
+    },
+    {
+      "nome": "Papel de Seda",
+      "codigo": "A208",
+      "hex": "#edece3",
+      "rgb": [237, 236, 227]
+    },
+    {
+      "nome": "Papel-jornal",
+      "codigo": "E208",
+      "hex": "#e1e1dd",
+      "rgb": [225, 225, 221]
+    },
+    {
+      "nome": "Papel-maché",
+      "codigo": "R208",
+      "hex": "#dddedb",
+      "rgb": [221, 222, 219]
+    },
+    {
+      "nome": "Paz Mundial",
+      "codigo": "A514",
+      "hex": "#eaebe3",
+      "rgb": [234, 235, 227]
+    },
+    {
+      "nome": "Pedra de Caulinita",
+      "codigo": "N580",
+      "hex": "#cdcab8",
+      "rgb": [205, 202, 184]
+    },
+    {
+      "nome": "Pedra-sabão",
+      "codigo": "E146",
+      "hex": "#999a8c",
+      "rgb": [153, 154, 140]
+    },
+    {
+      "nome": "Pegada na areia",
+      "codigo": "N819",
+      "hex": "#c5c8bc",
+      "rgb": [197, 200, 188]
+    },
+    {
+      "nome": "Pena de Ganso",
+      "codigo": "Z076",
+      "hex": "#e0dcd2",
+      "rgb": [224, 220, 210]
+    },
+    {
+      "nome": "Ponte estaiada",
+      "codigo": "N563",
+      "hex": "#abb2a9",
+      "rgb": [171, 178, 169]
+    },
+    {
+      "nome": "Portão do Paraíso",
+      "codigo": "R738",
+      "hex": "#615f50",
+      "rgb": [97, 95, 80]
+    },
+    {
+      "nome": "Praia Branca",
+      "codigo": "N518",
+      "hex": "#f6f6f2",
+      "rgb": [246, 246, 242]
+    },
+    {
+      "nome": "Prata",
+      "codigo": "C161",
+      "hex": "#c0c0ba",
+      "rgb": [192, 192, 186]
+    },
+    {
+      "nome": "Prata Envelhecido",
+      "codigo": "D164",
+      "hex": "#9f998d",
+      "rgb": [159, 153, 141]
+    },
+    {
+      "nome": "Rua das Pedras",
+      "codigo": "Y090",
+      "hex": "#817c74",
+      "rgb": [129, 124, 116]
+    },
+    {
+      "nome": "Sacola de Lona",
+      "codigo": "C144",
+      "hex": "#cfc8b7",
+      "rgb": [207, 200, 183]
+    },
+    {
+      "nome": "Seixo",
+      "codigo": "N817",
+      "hex": "#c5cac0",
+      "rgb": [197, 202, 192]
+    },
+    {
+      "nome": "Som das Ondas",
+      "codigo": "G159",
+      "hex": "#e5e2da",
+      "rgb": [229, 226, 218]
+    },
+    {
+      "nome": "Sorbet de Baunilha",
+      "codigo": "B509",
+      "hex": "#f5f1e5",
+      "rgb": [245, 241, 229]
+    },
+    {
+      "nome": "Suspiro",
+      "codigo": "R204",
+      "hex": "#e5e9e5",
+      "rgb": [229, 233, 229]
+    },
+    {
+      "nome": "Teia de Aranha",
+      "codigo": "B387",
+      "hex": "#cecfc6",
+      "rgb": [206, 207, 198]
+    },
+    {
+      "nome": "Teto do Mundo",
+      "codigo": "A157",
+      "hex": "#e0dfd5",
+      "rgb": [224, 223, 213]
+    },
+    {
+      "nome": "Vento do litoral",
+      "codigo": "N797",
+      "hex": "#e2e9e2",
+      "rgb": [226, 233, 226]
+    },
+    {
+      "nome": "Verde-crepom",
+      "codigo": "B056",
+      "hex": "#dee2d2",
+      "rgb": [222, 226, 210]
+    },
+    {
+      "nome": "Vida Urbana",
+      "codigo": "N564",
+      "hex": "#959b93",
+      "rgb": [149, 155, 147]
+    }
+  ]
+}

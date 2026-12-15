@@ -1,0 +1,200 @@
+{
+  "marca": "Suvinil",
+  "familia": "Neutros Esverdeados",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Amanhecer Nevado",
+      "codigo": "F006",
+      "hex": "#dbe2e2",
+      "rgb": [219, 226, 226]
+    },
+    {
+      "nome": "Amianto",
+      "codigo": "D389",
+      "hex": "#838e8a",
+      "rgb": [131, 142, 138]
+    },
+    {
+      "nome": "Ano Novo",
+      "codigo": "N553",
+      "hex": "#f2f6f4",
+      "rgb": [242, 246, 244]
+    },
+    {
+      "nome": "Banho de Chuva",
+      "codigo": "F017",
+      "hex": "#dee3e3",
+      "rgb": [222, 227, 227]
+    },
+    {
+      "nome": "Bosque dos Elfos",
+      "codigo": "N550",
+      "hex": "#929b98",
+      "rgb": [146, 155, 152]
+    },
+    {
+      "nome": "Cachepô Verde",
+      "codigo": "N549",
+      "hex": "#a7b0ae",
+      "rgb": [167, 176, 174]
+    },
+    {
+      "nome": "Chuva de Verão",
+      "codigo": "B159",
+      "hex": "#c3c8c6",
+      "rgb": [195, 200, 198]
+    },
+    {
+      "nome": "Cinza Citrino",
+      "codigo": "N545",
+      "hex": "#a4a8a9",
+      "rgb": [164, 168, 169]
+    },
+    {
+      "nome": "Creme Delicado",
+      "codigo": "D517",
+      "hex": "#e3eae7",
+      "rgb": [227, 234, 231]
+    },
+    {
+      "nome": "Crista da Onda",
+      "codigo": "A520",
+      "hex": "#e9ebec",
+      "rgb": [233, 235, 236]
+    },
+    {
+      "nome": "Cristo Redentor",
+      "codigo": "N557",
+      "hex": "#a2a6a4",
+      "rgb": [162, 166, 164]
+    },
+    {
+      "nome": "Frescor de Menta",
+      "codigo": "N796",
+      "hex": "#dfe6e1",
+      "rgb": [223, 230, 225]
+    },
+    {
+      "nome": "Geração Z",
+      "codigo": "N546",
+      "hex": "#787c7c",
+      "rgb": [120, 124, 124]
+    },
+    {
+      "nome": "Gotas de Orvalho",
+      "codigo": "A546",
+      "hex": "#dce8e2",
+      "rgb": [220, 232, 226]
+    },
+    {
+      "nome": "Jardim de Pedras",
+      "codigo": "N814",
+      "hex": "#c1c8c3",
+      "rgb": [193, 200, 195]
+    },
+    {
+      "nome": "Lasca de Mármore",
+      "codigo": "N555",
+      "hex": "#e3e7e4",
+      "rgb": [227, 231, 228]
+    },
+    {
+      "nome": "Leve Ventania",
+      "codigo": "C515",
+      "hex": "#e6eeed",
+      "rgb": [230, 238, 237]
+    },
+    {
+      "nome": "Muro de Pedra",
+      "codigo": "N559",
+      "hex": "#787c7a",
+      "rgb": [120, 124, 122]
+    },
+    {
+      "nome": "Névoa",
+      "codigo": "C065",
+      "hex": "#c1c9c6",
+      "rgb": [193, 201, 198]
+    },
+    {
+      "nome": "Ninho Refrescante",
+      "codigo": "F012",
+      "hex": "#dae7df",
+      "rgb": [218, 231, 223]
+    },
+    {
+      "nome": "Nubes Cinza",
+      "codigo": "N551",
+      "hex": "#69706e",
+      "rgb": [105, 112, 110]
+    },
+    {
+      "nome": "Nuvem de Prata",
+      "codigo": "N556",
+      "hex": "#c7cac7",
+      "rgb": [199, 202, 199]
+    },
+    {
+      "nome": "Petúnia Branca",
+      "codigo": "A207",
+      "hex": "#e8ecec",
+      "rgb": [232, 236, 236]
+    },
+    {
+      "nome": "Respiro na Mata",
+      "codigo": "A517",
+      "hex": "#e8eded",
+      "rgb": [232, 237, 237]
+    },
+    {
+      "nome": "Rocha Ígnea",
+      "codigo": "N547",
+      "hex": "#606565",
+      "rgb": [96, 101, 101]
+    },
+    {
+      "nome": "Roda-Gigante",
+      "codigo": "E389",
+      "hex": "#65736e",
+      "rgb": [101, 115, 110]
+    },
+    {
+      "nome": "Roupa de Esquimó",
+      "codigo": "E390",
+      "hex": "#6f7876",
+      "rgb": [111, 120, 118]
+    },
+    {
+      "nome": "Seixo Branco",
+      "codigo": "N554",
+      "hex": "#f5f6f6",
+      "rgb": [245, 246, 246]
+    },
+    {
+      "nome": "Selva Urbana",
+      "codigo": "N558",
+      "hex": "#8d918f",
+      "rgb": [141, 145, 143]
+    },
+    {
+      "nome": "Urso-polar",
+      "codigo": "F004",
+      "hex": "#d2ddd9",
+      "rgb": [210, 221, 217]
+    },
+    {
+      "nome": "Vegetação Polar",
+      "codigo": "D390",
+      "hex": "#929c9a",
+      "rgb": [146, 156, 154]
+    },
+    {
+      "nome": "Verde Sussuro",
+      "codigo": "N795",
+      "hex": "#dde6e3",
+      "rgb": [221, 230, 227]
+    }
+  ]
+}

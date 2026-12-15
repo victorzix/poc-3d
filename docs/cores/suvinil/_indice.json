@@ -1,0 +1,74 @@
+{
+  "marca": "Suvinil",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "totalFamilias": 13,
+  "totalTons": 1538,
+  "familias": [
+    {
+      "familia": "Amarelos",
+      "arquivo": "amarelos.json",
+      "tons": 245
+    },
+    {
+      "familia": "Azuis",
+      "arquivo": "azuis.json",
+      "tons": 188
+    },
+    {
+      "familia": "Cinzas",
+      "arquivo": "cinzas.json",
+      "tons": 14
+    },
+    {
+      "familia": "Laranjas",
+      "arquivo": "laranjas.json",
+      "tons": 154
+    },
+    {
+      "familia": "Neutros Alaranjados",
+      "arquivo": "neutros-alaranjados.json",
+      "tons": 64
+    },
+    {
+      "familia": "Neutros Amarelados",
+      "arquivo": "neutros-amarelados.json",
+      "tons": 64
+    },
+    {
+      "familia": "Neutros Avermelhados",
+      "arquivo": "neutros-avermelhados.json",
+      "tons": 32
+    },
+    {
+      "familia": "Neutros Azulados",
+      "arquivo": "neutros-azulados.json",
+      "tons": 64
+    },
+    {
+      "familia": "Neutros Esverdeados",
+      "arquivo": "neutros-esverdeados.json",
+      "tons": 32
+    },
+    {
+      "familia": "Rosas",
+      "arquivo": "rosas.json",
+      "tons": 63
+    },
+    {
+      "familia": "Roxos",
+      "arquivo": "roxos.json",
+      "tons": 128
+    },
+    {
+      "familia": "Verdes",
+      "arquivo": "verdes.json",
+      "tons": 278
+    },
+    {
+      "familia": "Vermelhos",
+      "arquivo": "vermelhos.json",
+      "tons": 212
+    }
+  ]
+}

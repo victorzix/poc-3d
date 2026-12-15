@@ -1,0 +1,386 @@
+{
+  "marca": "Suvinil",
+  "familia": "Rosas",
+  "fonte": "https://www.suvinil.com.br/paleta-de-cores",
+  "coletadoEm": "2026-12-15T19:27:06.148Z",
+  "tons": [
+    {
+      "nome": "Açaí",
+      "codigo": "R098",
+      "hex": "#834c63",
+      "rgb": [131, 76, 99]
+    },
+    {
+      "nome": "Anis estrelado",
+      "codigo": "N676",
+      "hex": "#9d5e76",
+      "rgb": [157, 94, 118]
+    },
+    {
+      "nome": "Antúrio púrpura",
+      "codigo": "N693",
+      "hex": "#82415c",
+      "rgb": [130, 65, 92]
+    },
+    {
+      "nome": "Bala de Morango",
+      "codigo": "C232",
+      "hex": "#e2acbb",
+      "rgb": [226, 172, 187]
+    },
+    {
+      "nome": "Batom Malva",
+      "codigo": "N689",
+      "hex": "#8a5f70",
+      "rgb": [138, 95, 112]
+    },
+    {
+      "nome": "Begônia-rosada",
+      "codigo": "C100",
+      "hex": "#dfb0be",
+      "rgb": [223, 176, 190]
+    },
+    {
+      "nome": "Beijo-de-anjo",
+      "codigo": "A227",
+      "hex": "#f6dde8",
+      "rgb": [246, 221, 232]
+    },
+    {
+      "nome": "Beterraba",
+      "codigo": "R363",
+      "hex": "#823e5e",
+      "rgb": [130, 62, 94]
+    },
+    {
+      "nome": "Bodas de Diamante",
+      "codigo": "B096",
+      "hex": "#e2d5da",
+      "rgb": [226, 213, 218]
+    },
+    {
+      "nome": "Botão de Rosa",
+      "codigo": "N661",
+      "hex": "#c197b0",
+      "rgb": [193, 151, 176]
+    },
+    {
+      "nome": "Buquê-de-noiva",
+      "codigo": "P101",
+      "hex": "#b45073",
+      "rgb": [180, 80, 115]
+    },
+    {
+      "nome": "Caminho de Vento",
+      "codigo": "B365",
+      "hex": "#dbccca",
+      "rgb": [219, 204, 202]
+    },
+    {
+      "nome": "Canção de Ninar",
+      "codigo": "A226",
+      "hex": "#f2d5e4",
+      "rgb": [242, 213, 228]
+    },
+    {
+      "nome": "Carmim",
+      "codigo": "E098",
+      "hex": "#ad5374",
+      "rgb": [173, 83, 116]
+    },
+    {
+      "nome": "Compota de Cereja",
+      "codigo": "N694",
+      "hex": "#6b0b3d",
+      "rgb": [107, 11, 61]
+    },
+    {
+      "nome": "Conto de Fadas",
+      "codigo": "B228",
+      "hex": "#f3d4de",
+      "rgb": [243, 212, 222]
+    },
+    {
+      "nome": "Crochê da Vovó",
+      "codigo": "E522",
+      "hex": "#e8e1e3",
+      "rgb": [232, 225, 227]
+    },
+    {
+      "nome": "Delícia de Morango",
+      "codigo": "B227",
+      "hex": "#f3d1e2",
+      "rgb": [243, 209, 226]
+    },
+    {
+      "nome": "Doce Paixão",
+      "codigo": "R234",
+      "hex": "#c55676",
+      "rgb": [197, 86, 118]
+    },
+    {
+      "nome": "Doce Poema",
+      "codigo": "N677",
+      "hex": "#986286",
+      "rgb": [152, 98, 134]
+    },
+    {
+      "nome": "Esmalte Rosa",
+      "codigo": "E101",
+      "hex": "#cb6e93",
+      "rgb": [203, 110, 147]
+    },
+    {
+      "nome": "Flor-de-alcachofra",
+      "codigo": "E230",
+      "hex": "#af8095",
+      "rgb": [175, 128, 149]
+    },
+    {
+      "nome": "Flor-de-maio",
+      "codigo": "C097",
+      "hex": "#d6c4ca",
+      "rgb": [214, 196, 202]
+    },
+    {
+      "nome": "Frapê de Uva",
+      "codigo": "S145",
+      "hex": "#ceb2bf",
+      "rgb": [206, 178, 191]
+    },
+    {
+      "nome": "Gelatina de Framboesa",
+      "codigo": "E232",
+      "hex": "#bf6d87",
+      "rgb": [191, 109, 135]
+    },
+    {
+      "nome": "Geleia de Amora",
+      "codigo": "P231",
+      "hex": "#896872",
+      "rgb": [137, 104, 114]
+    },
+    {
+      "nome": "Híbisco Selvagem",
+      "codigo": "N671",
+      "hex": "#a2788b",
+      "rgb": [162, 120, 139]
+    },
+    {
+      "nome": "Jambo",
+      "codigo": "C363",
+      "hex": "#c9a5b0",
+      "rgb": [201, 165, 176]
+    },
+    {
+      "nome": "Jujuba Rosa",
+      "codigo": "N645",
+      "hex": "#f0c4d5",
+      "rgb": [240, 196, 213]
+    },
+    {
+      "nome": "Lambada",
+      "codigo": "P098",
+      "hex": "#974b6b",
+      "rgb": [151, 75, 107]
+    },
+    {
+      "nome": "Leite de Soja",
+      "codigo": "N527",
+      "hex": "#f5eef1",
+      "rgb": [245, 238, 241]
+    },
+    {
+      "nome": "Lenda de Amor",
+      "codigo": "C231",
+      "hex": "#d5bbc3",
+      "rgb": [213, 187, 195]
+    },
+    {
+      "nome": "Longo Amor",
+      "codigo": "P552",
+      "hex": "#e4cdd5",
+      "rgb": [228, 205, 213]
+    },
+    {
+      "nome": "Moinho de Vento",
+      "codigo": "H149",
+      "hex": "#c8bec7",
+      "rgb": [200, 190, 199]
+    },
+    {
+      "nome": "Morango com Champanhe",
+      "codigo": "C233",
+      "hex": "#e7b0c1",
+      "rgb": [231, 176, 193]
+    },
+    {
+      "nome": "Ninfeia-rosa",
+      "codigo": "C102",
+      "hex": "#e19bb6",
+      "rgb": [225, 155, 182]
+    },
+    {
+      "nome": "Olhar Misterioso",
+      "codigo": "V150",
+      "hex": "#ded7da",
+      "rgb": [222, 215, 218]
+    },
+    {
+      "nome": "Orquestra",
+      "codigo": "N145",
+      "hex": "#bc94a4",
+      "rgb": [188, 148, 164]
+    },
+    {
+      "nome": "Passado Intenso",
+      "codigo": "R562",
+      "hex": "#8c2850",
+      "rgb": [140, 40, 80]
+    },
+    {
+      "nome": "Pecado Original",
+      "codigo": "R229",
+      "hex": "#96416b",
+      "rgb": [150, 65, 107]
+    },
+    {
+      "nome": "Pink",
+      "codigo": "E227",
+      "hex": "#dc86ae",
+      "rgb": [220, 134, 174]
+    },
+    {
+      "nome": "Poção do Amor",
+      "codigo": "D232",
+      "hex": "#cc869a",
+      "rgb": [204, 134, 154]
+    },
+    {
+      "nome": "Prímula-rosa",
+      "codigo": "D227",
+      "hex": "#e8a2c5",
+      "rgb": [232, 162, 197]
+    },
+    {
+      "nome": "Renda",
+      "codigo": "C010",
+      "hex": "#e0d7d7",
+      "rgb": [224, 215, 215]
+    },
+    {
+      "nome": "Rosa da vez",
+      "codigo": "N665",
+      "hex": "#b57da0",
+      "rgb": [181, 125, 160]
+    },
+    {
+      "nome": "Rosa Vibrante",
+      "codigo": "R560",
+      "hex": "#a2215f",
+      "rgb": [162, 33, 95]
+    },
+    {
+      "nome": "Rosa-biquíni",
+      "codigo": "C227",
+      "hex": "#efbcd5",
+      "rgb": [239, 188, 213]
+    },
+    {
+      "nome": "Rosa-choque",
+      "codigo": "R227",
+      "hex": "#bc5187",
+      "rgb": [188, 81, 135]
+    },
+    {
+      "nome": "Rosa-fantástico",
+      "codigo": "D101",
+      "hex": "#d684a6",
+      "rgb": [214, 132, 166]
+    },
+    {
+      "nome": "Rosa-intenso",
+      "codigo": "R561",
+      "hex": "#a43765",
+      "rgb": [164, 55, 101]
+    },
+    {
+      "nome": "Roxo Profundo",
+      "codigo": "R696",
+      "hex": "#5c2c45",
+      "rgb": [92, 44, 69]
+    },
+    {
+      "nome": "Roxo-obsessão",
+      "codigo": "R563",
+      "hex": "#6a2d4d",
+      "rgb": [106, 45, 77]
+    },
+    {
+      "nome": "Sachê-de-rosas",
+      "codigo": "C101",
+      "hex": "#eabccd",
+      "rgb": [234, 188, 205]
+    },
+    {
+      "nome": "Sapato de Salto",
+      "codigo": "R100",
+      "hex": "#9d3f63",
+      "rgb": [157, 63, 99]
+    },
+    {
+      "nome": "Sensação",
+      "codigo": "C098",
+      "hex": "#eba6b9",
+      "rgb": [235, 166, 185]
+    },
+    {
+      "nome": "Sinfonia da Aurora",
+      "codigo": "N690",
+      "hex": "#885f79",
+      "rgb": [136, 95, 121]
+    },
+    {
+      "nome": "Sorbet de Morango",
+      "codigo": "R552",
+      "hex": "#dcc0cb",
+      "rgb": [220, 192, 203]
+    },
+    {
+      "nome": "Surpresa de Amora",
+      "codigo": "D231",
+      "hex": "#b2909a",
+      "rgb": [178, 144, 154]
+    },
+    {
+      "nome": "Tentação",
+      "codigo": "E231",
+      "hex": "#9d7b85",
+      "rgb": [157, 123, 133]
+    },
+    {
+      "nome": "Ternura",
+      "codigo": "D100",
+      "hex": "#d49ab1",
+      "rgb": [212, 154, 177]
+    },
+    {
+      "nome": "Tulipa-rosa",
+      "codigo": "Z021",
+      "hex": "#de83a1",
+      "rgb": [222, 131, 161]
+    },
+    {
+      "nome": "Uva-rosada",
+      "codigo": "P230",
+      "hex": "#975b73",
+      "rgb": [151, 91, 115]
+    },
+    {
+      "nome": "Vestido de Seda",
+      "codigo": "B231",
+      "hex": "#e0ced2",
+      "rgb": [224, 206, 210]
+    }
+  ]
+}

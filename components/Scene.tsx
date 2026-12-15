@@ -12,6 +12,9 @@ import DimLine, { NOFIT, textPx } from "./DimLine";
 import { DIST_MAX, DIST_MIN, FOV, ZOOM_MAX, ZOOM_MIN, pos3d } from "@/lib/cam";
 import { frameSelection, registerFrame } from "@/lib/frame";
 import Ui from "./Ui";
+import AiChat from "./AiChat";
+import { getMaterial, tint, type Material } from "@/lib/material";
+import { useSurfaceLook } from "@/lib/textures";
 import SceneBoundary from "./SceneBoundary";
 
 const snapTo = (v: number, g: number) => Math.round(v / g) * g;
@@ -269,6 +272,7 @@ function WallMesh({ wall, poly, preview }: { wall: Wall; poly?: { poly: Pt[]; ex
   // paredes com pontas estendidas se sobrepõem em planta: topo 0.02 cm diferente evita z-fighting
   const rank = wp?.ext ? 0.02 * (1 + (wall.id.charCodeAt(0) % 7)) : 0;
   const opts = useMemo(() => ({ depth: altura + rank, bevelEnabled: false }), [altura, rank]);
+  const look = useSurfaceLook(getMaterial(wall));
   if (!shape || !(wallLength(wall) > 0)) return null;
   const mid: [number, number, number] = [(wall.a.x + wall.b.x) / 2, altura + 10, (wall.a.z + wall.b.z) / 2];
   return (
@@ -288,7 +292,9 @@ function WallMesh({ wall, poly, preview }: { wall: Wall; poly?: { poly: Pt[]; ex
     >
       <extrudeGeometry args={[shape, opts]} />
       <meshStandardMaterial
-        color={selected ? "#f59e0b" : "#d1d5db"}
+        key={look.map ? "tex" : "flat"}
+        map={look.map}
+        color={look.color ? (selected ? tint(look.color) : look.color) : selected ? "#f59e0b" : "#d1d5db"}
         transparent={preview}
         opacity={preview ? 0.5 : 1}
       />
@@ -628,6 +634,7 @@ function RoomMesh({ room }: { room: Room }) {
   const g = roomGeom(room, walls, rooms);
   const shape = useMemo(() => (g ? new Shape(g.poly.map((p) => new Vector2(p.x, -p.z))) : null), [g]);
   const picked = useScene((s) => s.selected.some((x) => x.id === room.id));
+  const floor = useSurfaceLook(getMaterial(room));
   // pequeno e selecionado sozinho: o cartão sai para fora do cômodo (SelectionLabels)
   const outsideCard = useScene(
     (s) => !!g && s.selected.length === 1 && s.selected[0].id === room.id && Math.min(g.bbox.x1 - g.bbox.x0, g.bbox.z1 - g.bbox.z0) * s.zoom < SMALL_PX,
@@ -670,7 +677,7 @@ function RoomMesh({ room }: { room: Room }) {
       >
         <shapeGeometry args={[shape]} />
         {/* translúcido e sem depthWrite: o grid (y=0) continua visível por baixo */}
-        <meshBasicMaterial color={room.pisoCor} transparent opacity={0.75} depthWrite={false} side={DoubleSide} />
+        <meshBasicMaterial key={floor.map ? "tex" : "flat"} map={floor.map} color={floor.color ?? room.pisoCor} transparent opacity={0.75} depthWrite={false} side={DoubleSide} />
       </mesh>
       {room.locked && <LockBadge at={[label.x, view === "plan" ? 2 : 10, label.z + (view === "plan" ? 30 : 0)]} />}
       {view === "plan" && !outsideCard && (
@@ -698,7 +705,8 @@ function RoomMesh({ room }: { room: Room }) {
   );
 }
 
-function Cube({ id, position, locked }: { id: string; position: [number, number, number]; locked?: boolean }) {
+function Cube({ id, position, locked, cor, material }: { id: string; position: [number, number, number]; locked?: boolean; cor?: string; material?: Material }) {
+  const look = useSurfaceLook(getMaterial({ cor, material }), CUBE_SIZE);
   const selected = useScene((s) => s.selected.some((x) => x.id === id));
   const tool = useScene((s) => s.tool);
   const [hover, setHover] = useState(false);
@@ -718,7 +726,7 @@ function Cube({ id, position, locked }: { id: string; position: [number, number,
       onPointerOut={() => setHover(false)}
     >
       <boxGeometry args={[CUBE_SIZE, CUBE_SIZE, CUBE_SIZE]} />
-      <meshStandardMaterial color={selected ? "#f59e0b" : hover ? "#60a5fa" : "#3b82f6"} />
+      <meshStandardMaterial key={look.map ? "tex" : "flat"} map={look.map} color={look.color ? (selected ? tint(look.color) : hover ? tint(look.color, 0.25, "#60a5fa") : look.color) : selected ? "#f59e0b" : hover ? "#60a5fa" : "#3b82f6"} />
     </mesh>
     </>
   );
@@ -1262,6 +1270,7 @@ export default function Scene() {
         />
       )}
       <Ui />
+      <AiChat />
     </div>
   );
 }

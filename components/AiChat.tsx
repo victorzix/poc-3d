@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { getSceneContext } from "@/lib/ai-context";
 import { useScene } from "@/store/useScene";
-import type { ChatResponse } from "@/lib/ai/types";
+import type { ActionResult, ChatResponse } from "@/lib/ai/types";
 
-// applied = resumo das mudanças aplicadas na cena; debug = route/intent/decisão (colapsável).
-type Msg = { id: number; role: "user" | "ai"; text: string; applied?: string; route?: string; debug?: ChatResponse["debug"] };
+// results = resultado de cada ação aplicada na cena (feito ou falhou, com o motivo); debug = route/intent/decisão (colapsável).
+type Msg = { id: number; role: "user" | "ai"; text: string; results?: ActionResult[]; route?: string; debug?: ChatResponse["debug"] };
 
 const HISTORY = 30; // mensagens enviadas ao backend
 
@@ -52,9 +52,9 @@ export default function AiChat() {
         throw new Error(data?.error || `Erro ${res.status} no servidor.`);
       }
       const r = data as ChatResponse;
-      // Ações são dados do servidor; quem altera a cena é o store (revalida ids, 1 passo de undo).
-      const applied = r.route === "material" && Array.isArray(r.actions) ? useScene.getState().applyAiActions(r.actions) : null;
-      setMsgs((p) => [...p, { id: nextId++, role: "ai", text: r.text ?? "", applied: applied ?? undefined, route: r.route, debug: r.debug }]);
+      // Ações são dados do servidor; quem altera a cena é o store (revalida ids e medidas; o lote é 1 passo de undo).
+      const results = Array.isArray(r.actions) && r.actions.length ? useScene.getState().applyAiActions(r.actions) : undefined;
+      setMsgs((p) => [...p, { id: nextId++, role: "ai", text: r.text ?? "", results, route: r.route, debug: r.debug }]);
     } catch (e) {
       if (!ac.signal.aborted) setError(e instanceof Error ? e.message : "Falha de rede.");
     } finally {
@@ -95,7 +95,16 @@ export default function AiChat() {
               <div key={m.id} className={m.role === "user" ? "text-right" : ""}>
                 <div className={`inline-block max-w-[90%] whitespace-pre-wrap break-words rounded-lg px-2 py-1 text-left ${m.role === "user" ? "bg-blue-100 text-gray-900" : "bg-gray-100 text-gray-900"}`}>
                   {m.text}
-                  {m.applied && <div className="mt-1 border-t border-gray-300 pt-1 text-xs font-medium text-green-800">{m.applied}</div>}
+                  {m.results && (
+                    <ul className="mt-1 space-y-0.5 border-t border-gray-300 pt-1 text-xs font-medium">
+                      {m.results.map((x, i) => (
+                        <li key={i} className={x.ok ? "text-green-800" : "text-red-800"}>
+                          {x.ok ? x.texto : `Não consegui: ${x.motivo}`}
+                        </li>
+                      ))}
+                      {m.results.some((x) => x.ok) && <li className="font-normal text-gray-600">Ctrl+Z desfaz as alterações.</li>}
+                    </ul>
+                  )}
                   {m.route && (
                     <details className="mt-1 text-xs text-gray-600">
                       <summary className="cursor-pointer">ver detalhes ({m.route})</summary>

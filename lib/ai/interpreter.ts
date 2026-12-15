@@ -1,8 +1,9 @@
 import { AIMessage, HumanMessage, SystemMessage, type BaseMessage } from "@langchain/core/messages";
 import type { BaseChatModel } from "@langchain/core/language_models/chat_models";
 import { z } from "zod";
-import { TargetLooseSchema } from "./actions";
+import { AncoraLooseSchema, TargetLooseSchema } from "./actions";
 import { ConfiancaSchema, CorAproximadaSchema, CorReferenciaSchema } from "./color";
+import { CAPACIDADES, REDIMENSIONAR_REGRAS } from "./prompts";
 import type { SceneContext } from "./types";
 
 // Agente 1: interpreta o pedido (histórico + cena) e devolve uma INTENÇÃO estruturada. Não decide a rota.
@@ -18,7 +19,14 @@ export const IntentSchema = z.object({
     .optional(),
   parametros: z
     .object({
-      acao: z.enum(["aplicar_material"]).optional(),
+      acao: z.enum(["aplicar_material", "redimensionar"]).optional(),
+      largura: z.number().optional().describe("redimensionar: em CM (3 m = 300)"),
+      comprimento: z.number().optional().describe("redimensionar: em CM"),
+      altura: z.number().optional().describe("redimensionar: em CM"),
+      espessura: z.number().optional().describe("redimensionar: em CM"),
+      area: z.number().optional().describe("redimensionar cômodo: em M²"),
+      ancora: AncoraLooseSchema.optional().describe("redimensionar: lado que fica parado, só se o usuário disse"),
+      unidadeAssumida: z.string().optional().describe("SÓ se o usuário disse um número SEM unidade: o que você assumiu (ex.: 'considerei 3 m'). Com unidade dita (3m, 280 cm), deixe vazio"),
       tipoMaterial: z.enum(["cor", "textura"]).optional().describe("cor lisa, ou textura/porcelanato/cerâmica/madeira etc."),
       cor: z.string().optional().describe("cor pedida em hex #rrggbb; para textura pedida sem biblioteca, a cor APROXIMADA sugerida"),
       texturaRef: z.string().optional().describe("só se existir em texturasDisponiveis (copie o ref exato)"),
@@ -35,7 +43,8 @@ export const INTERPRETER_PROMPT = `Você é o intérprete de um planejador 3D de
 
 Tipos:
 - conversa: papo, dúvida ou pedido que não altera a cena. Preencha "resposta" com a resposta curta ao usuário, em português.
-- acao_cena: alterar a cena. Hoje só existe "aplicar_material": aplicar um material (cor ou textura) em paredes, piso de cômodo ou itens. Preencha alvo.ids e parametros.acao="aplicar_material".
+- acao_cena: alterar a cena. Existem duas ações: "aplicar_material" (cor/textura em paredes, piso de cômodo ou itens) e "redimensionar" (tamanho/dimensões de cômodo, parede ou item). Preencha alvo.ids e parametros.acao.
+  - redimensionar: preencha TODAS as medidas pedidas em parametros.largura/comprimento/altura/espessura (cm; "3m de largura e 2,8m de comprimento" => largura 300 E comprimento 280) e/ou area (m²), ancora se o usuário disse, e unidadeAssumida se ele não disse a unidade. Regras abaixo ("Redimensionar").
   - Cor lisa: tipoMaterial="cor" e cor em hex #rrggbb.
     - Hex (#rrggbb) ou rgb escrito pelo usuário: use LITERALMENTE em "cor", sem reinterpretar.
     - Cor comum/genérica ("vermelho", "azul petróleo"): escolha um hex razoável.
@@ -43,7 +52,12 @@ Tipos:
   - Textura/porcelanato/cerâmica/madeira/"foto de": tipoMaterial="textura", descreva em parametros.material e sugira em parametros.cor uma cor aproximada (ex.: porcelanato cinza claro -> #d0d0d0). Só preencha texturaRef se esse ref existir em "texturasDisponiveis" do contexto; senão deixe vazio. NUNCA invente refs.
   - Se o assistente acabou de oferecer uma cor (aproximada, ou "Confirma aplicar #xxxxxx?") e o usuário confirmou ("sim", "pode", "aplica", "aplica aproximada", "usa #xxxxxx"), é acao_cena tipoMaterial="cor" com essa cor, SEM pedir de novo e sem exigir que o pedido seja repetido. O alvo é o do pedido anterior: a seleção atual do contexto; se não houver seleção, o alvo citado antes no histórico.
 - geracao_3d: criar ou adicionar um objeto/móvel 3D novo (ex.: "coloque um sofá").
-- esclarecimento: é uma ação, mas falta informação (ex.: sem alvo claro, cor ausente). Preencha "resposta" com a pergunta curta.
+- esclarecimento: é uma ação, mas falta informação (ex.: sem alvo claro, cor ou medida ausente). Preencha "resposta" com a pergunta curta. Para alvo ausente, liste os cômodos existentes.
+- Pedido que o chat não faz (mover item, portas/janelas, criar/apagar cômodo): tipo conversa, explicando o limite e o que dá para fazer.
+
+${CAPACIDADES}
+
+${REDIMENSIONAR_REGRAS}
 
 Regras:
 - "essa", "esta", "a selecionada" = a seleção atual (campo "selecao" do contexto).

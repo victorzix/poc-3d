@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { brandLabel, brandMention, findBrandColor, findBrandColorInText, lookupBasicColor, norm } from "@/lib/color-catalog";
-import { HEX_RE, type Action } from "./types";
+import { HEX_RE, type MaterialAction as Action } from "./types";
 
 // Campos (opcionais) que o LLM preenche quando a cor é de MARCA/CATÁLOGO. Usados no schema flat dos dois agentes.
 export const CorReferenciaSchema = z

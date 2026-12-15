@@ -7,7 +7,7 @@ import { frameSelection } from "@/lib/frame";
 import { summarize, summaryLines } from "@/lib/measure";
 import { getMaterial } from "@/lib/material";
 import { ColorPicker } from "./ColorPicker";
-import { lockState, sceneJson, useScene, wallLength } from "@/store/useScene";
+import { hiddenCount, hiddenState, itemSize, lockState, sceneJson, useScene, wallLength } from "@/store/useScene";
 
 // Paleta simples de cores para paredes/itens (mesmo padrão dos pisos). Cadeado não impede alterar a aparência.
 const CORES = [
@@ -122,6 +122,37 @@ function LockButton() {
   );
 }
 
+// Olho da seleção (1 ou vários): oculta/mostra no 3D. Riscado = oculto; "parcial" quando há mistura.
+// Só aparência: cadeado não impede, geometria/medidas/cômodo não mudam. Na planta o oculto vira fantasma.
+function EyeIcon({ off }: { off: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+      {off && <path d="M3 3l18 18" />}
+    </svg>
+  );
+}
+function HideButton({ label }: { label?: string }) {
+  const st = useScene(hiddenState);
+  const toggleHidden = useScene((s) => s.toggleHidden);
+  const all = st === "all";
+  const text = label ?? "";
+  return (
+    <button
+      className={`flex w-full items-center justify-center gap-2 rounded border py-1.5 text-sm font-medium ${
+        all ? "border-neutral-600 bg-neutral-200 text-neutral-900" : "border-neutral-400 bg-white text-neutral-900 hover:bg-neutral-100"
+      }`}
+      title={all ? "Mostrar (H)" : "Ocultar no 3D (H)"}
+      aria-pressed={all}
+      onClick={toggleHidden}
+    >
+      <EyeIcon off={all} />
+      {all ? (text ? "Piso oculto: mostrar" : "Oculto: mostrar") : st === "mixed" ? "Parcial (clique p/ ocultar todos)" : `Ocultar ${text}no 3D`}
+    </button>
+  );
+}
+
 function FrameButton() {
   return (
     <button
@@ -141,6 +172,7 @@ const ATALHOS: [string, string][] = [
   ["1 / 2", "Vista Planta / 3D"],
   ["Tab", "Alterna Planta e 3D"],
   ["L", "Bloqueia/desbloqueia o movimento da seleção"],
+  ["H", "Oculta/mostra a seleção no 3D (some do 3D, continua existindo; na planta fica tracejada)"],
   ["F", "Enquadra a seleção (planta: centro + zoom; 3D: alvo + distância)"],
   ["M", "Liga/desliga as cotas externas automáticas (planta); a seleção sempre mostra as suas"],
   ["K", "Tamanho das cotas: P → M → G (fonte e afastamento)"],
@@ -224,6 +256,7 @@ export default function Ui() {
   const arrowStep = useScene((s) => s.arrowStep);
   const canUndo = useScene((s) => s.canUndo);
   const canRedo = useScene((s) => s.canRedo);
+  const nHidden = useScene(hiddenCount);
   const count = useScene((s) => s.selected.length);
   const wall = useScene((s) => (s.selected.length === 1 ? s.walls.find((w) => w.id === s.selected[0].id) : undefined));
   const room = useScene((s) => (s.selected.length === 1 ? s.rooms.find((r) => r.id === s.selected[0].id) : undefined));
@@ -262,7 +295,7 @@ export default function Ui() {
   const esp = uni((w) => w.espessura);
   const rect4 = g?.rect ?? null; // piso retangular (paredes compartilhadas ou extras: o motor de stretch aplica)
   const rc = rect4 && sharedN === 0 && mine.length === 4 ? rect4 : null; // 4 paredes exclusivas: reconstrução direta
-  const { toggleDims, toggleUnit, cycleDimSize, setView, setTool, setGridSnap, updateWall, removeWall, updateRoom, editRoom, removeRoom, removeSelected, mergeWalls, stretchSelected, undo, redo } = useScene.getState();
+  const { toggleDims, toggleUnit, cycleDimSize, setView, setTool, setGridSnap, updateWall, removeWall, updateRoom, editRoom, removeRoom, removeSelected, mergeWalls, stretchSelected, setItemSize, undo, redo } = useScene.getState();
 
   const wallOwners = wall ? wallRooms(wall.id, allRooms, walls).map((id) => allRooms.find((r) => r.id === id)?.nome ?? id) : [];
   const len = wall ? Math.round(wallLength(wall)) : 0;
@@ -315,6 +348,12 @@ export default function Ui() {
         <button className={btn(false)} title="Atalho: U. Alterna a unidade das cotas (cm / m)" onClick={toggleUnit}>
           Unidade: {unit} (U)
         </button>
+        {nHidden > 0 && (
+          <button className={`${btn(false)} flex items-center gap-1.5`} title="Reexibe tudo que está oculto (1 passo de undo)" onClick={() => useScene.getState().showAll()}>
+            <EyeIcon off={false} />
+            Mostrar tudo ({nHidden} {nHidden === 1 ? "oculto" : "ocultos"})
+          </button>
+        )}
         <button className={btn(help)} title="Atalho: ?" onClick={() => setHelp((h) => !h)}>Atalhos (?)</button>
         {tool === "room" && (
           <span className="rounded bg-white/90 px-2 py-1 text-xs text-neutral-900 shadow">
@@ -447,6 +486,7 @@ export default function Ui() {
             </div>
           )}
           <MaterialPicker />
+          <HideButton />
           <LockButton />
           <FrameButton />
           <button className="w-full rounded bg-red-600 py-1.5 text-sm text-white" onClick={removeSelected}>
@@ -458,7 +498,11 @@ export default function Ui() {
       {item && (
         <div className="absolute right-3 top-3 w-64 space-y-3 rounded bg-white p-3 text-neutral-900 shadow">
           <div className="text-sm font-semibold text-neutral-900">Item selecionado</div>
+          <Num label="Largura" min={10} max={5000} disabled={!!item.locked} value={itemSize(item)[0]} onCommit={(n) => setItemSize(item.id, { x: n })} />
+          <Num label="Profundidade" min={10} max={5000} disabled={!!item.locked} value={itemSize(item)[2]} onCommit={(n) => setItemSize(item.id, { z: n })} />
+          <Num label="Altura" min={10} max={5000} disabled={!!item.locked} value={itemSize(item)[1]} onCommit={(n) => setItemSize(item.id, { y: n })} />
           <MaterialPicker />
+          <HideButton />
           <LockButton />
           <FrameButton />
           <button className="w-full rounded bg-red-600 py-1.5 text-sm text-white" onClick={removeSelected}>
@@ -478,6 +522,16 @@ export default function Ui() {
             onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
           />
           <LockButton />
+          <HideButton label="piso " />
+          <button
+            className="w-full rounded border border-neutral-400 bg-white py-1.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={!excl.length}
+            title="Oculta/mostra no 3D as paredes só deste cômodo (as compartilhadas não mudam). Nada é apagado: piso, área e cotas continuam"
+            onClick={() => useScene.getState().toggleRoomWalls(room.id)}
+          >
+            {excl.length > 0 && excl.every((w) => w.hidden) ? "Mostrar paredes do cômodo" : "Ocultar paredes do cômodo"}
+          </button>
+          {sharedN > 0 && <div className="text-xs text-neutral-700">As {sharedN} parede(s) compartilhada(s) não mudam: selecione-as e use o olho.</div>}
           <FrameButton />
           {locked && <div className="text-xs font-medium text-amber-800">Item bloqueado: destrave para editar medidas</div>}
           {rect4 ? (
@@ -540,6 +594,7 @@ export default function Ui() {
         <div className="absolute right-3 top-3 w-64 space-y-3 rounded bg-white p-3 text-neutral-900 shadow">
           <div className="text-sm font-semibold text-neutral-900">Parede</div>
           {wallOwners.length > 0 && <div className="text-xs text-neutral-800">Pertence a: {wallOwners.join(", ")}</div>}
+          <HideButton />
           <LockButton />
           <FrameButton />
           <Num label="Comprimento" disabled={!!wall.locked} value={len} onCommit={setLength} />

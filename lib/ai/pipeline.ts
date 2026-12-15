@@ -6,7 +6,8 @@ import { askText, detectFollowUp, inBrandDialog, searchFoundText } from "./follo
 import { interpret, type Msg } from "./interpreter";
 import { decide } from "./router";
 import { searchOfficialHex, type SearchFn } from "./search";
-import { HEX_RE, type ChatResponse, type SceneContext } from "./types";
+import { fixUnits } from "./units";
+import { HEX_RE, type Action, type ChatResponse, type MaterialAction, type SceneContext } from "./types";
 
 export type Deps = { getModel: (role: "interpreter" | "router") => Promise<BaseChatModel>; search?: SearchFn };
 
@@ -50,25 +51,35 @@ export async function runPipeline(msgs: Msg[], ctx: SceneContext, deps: Deps, si
     case "nano_banana":
       // Encaixe: quando existir, chamar o gerador (lib/ai/image.ts) aqui.
       return { text: NANO_BANANA_MESSAGE, route: "nano_banana", debug };
-    case "material": {
-      const { actions, rejected } = sanitizeActions(decision.acoes ?? [], ctx);
+    case "material": // apelido legado de "acao"
+    case "acao": {
+      // Rede de segurança de unidades: corrige medidas que o modelo esqueceu de converter para cm (ver units.ts).
+      const { actions: all, rejected } = sanitizeActions(fixUnits(decision.acoes ?? [], userText), ctx);
       debug.avisos = rejected;
+      const mat = all.filter((a): a is MaterialAction => a.type === "aplicar_material");
+      const rest = all.filter((a) => a.type !== "aplicar_material");
       // Rede de segurança: textura pedida sem biblioteca nunca é aplicada nem trocada por cor sem confirmação.
       const wantsTexture = intent.parametros?.tipoMaterial === "textura";
       const noLibrary = ctx.texturasDisponiveis.length === 0;
-      const onlyColor = actions.length > 0 && actions.every((a) => a.material.tipo === "cor");
+      const onlyColor = mat.length > 0 && mat.every((a) => a.material.tipo === "cor");
       if (rejected.includes(TEXTURE_MISSING) || (wantsTexture && noLibrary && onlyColor)) {
         return { text: textureAlternative(intent.parametros?.cor, intent.parametros?.material), route: "perguntar", debug };
       }
-      if (!actions.length) {
+      if (!all.length) {
         const why = rejected.length ? ` (${[...new Set(rejected)].join("; ")})` : "";
         return { text: `Não consegui aplicar essa alteração${why}. Pode reformular ou selecionar o alvo?`, route: "responder", debug };
       }
-      const colored = resolveColors(actions, decision.texto.trim() || "Feito.", userText, [decision, intent.parametros ?? {}], followUp ?? undefined, inBrandDialog(msgs));
-      if (colored.info) debug.cor = colored.info;
-      if (colored.clarify) return { text: colored.clarify, route: "perguntar", debug };
-      if (colored.ask) return { text: askText(colored.ask.label, colored.ask.approxHex), route: "perguntar", debug };
-      return { text: colored.text, route: "material", actions: colored.actions, debug };
+      let text = decision.texto.trim() || "Feito.";
+      let out: Action[] = rest;
+      if (mat.length) {
+        const colored = resolveColors(mat, text, userText, [decision, intent.parametros ?? {}], followUp ?? undefined, inBrandDialog(msgs));
+        if (colored.info) debug.cor = colored.info;
+        if (colored.clarify) return { text: colored.clarify, route: "perguntar", debug };
+        if (colored.ask) return { text: askText(colored.ask.label, colored.ask.approxHex), route: "perguntar", debug };
+        text = colored.text;
+        out = [...colored.actions, ...rest];
+      }
+      return { text, route: "acao", actions: out, debug };
     }
     case "perguntar":
       return { text: decision.texto.trim() || intent.resposta?.trim() || FALLBACK_ASK, route: "perguntar", debug };

@@ -1,5 +1,5 @@
 // Medidas dos itens selecionados (cm). Funções puras; roomGeom usa o cache por array de paredes.
-import { CUBE_SIZE, type Item, type Pt, type Room, type Sel, type Wall } from "@/store/useScene";
+import { itemSize, type Item, type Pt, type Room, type Sel, type Wall } from "@/store/useScene";
 import { fmtN, m2, roomGeom, roomWalls, wallRooms, type WallPoly } from "./planar";
 
 const dist = (a: Pt, b: Pt) => Math.hypot(b.x - a.x, b.z - a.z);
@@ -115,13 +115,13 @@ export type Summary = { n: number; wallsN: number; wallsCm: number; roomsN: numb
 export function summarize(sel: Sel[], items: Item[], walls: Wall[], rooms: Room[], polys: Map<string, WallPoly>): Summary {
   const s: Summary = { n: sel.length, wallsN: 0, wallsCm: 0, roomsN: 0, areaCm2: 0, cubes: 0, box: null };
   const pts: Pt[] = [];
-  const h = CUBE_SIZE / 2;
   for (const x of sel) {
     if (x.kind === "item") {
       const i = items.find((o) => o.id === x.id);
       if (!i) continue;
       s.cubes++;
-      pts.push({ x: i.position[0] - h, z: i.position[2] - h }, { x: i.position[0] + h, z: i.position[2] + h });
+      const [sx, , sz] = itemSize(i);
+      pts.push({ x: i.position[0] - sx / 2, z: i.position[2] - sz / 2 }, { x: i.position[0] + sx / 2, z: i.position[2] + sz / 2 });
     } else if (x.kind === "wall") {
       const w = walls.find((o) => o.id === x.id);
       if (!w) continue;

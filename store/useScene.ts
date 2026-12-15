@@ -1,9 +1,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { resizeRoom, stretchWalls, type Anchor, type RoomAnchor } from "@/lib/stretch";
+import { parallelInfo, resizeRoom, stretchWalls, type Anchor, type RoomAnchor } from "@/lib/stretch";
 import { alignEnds, autoRooms, canMerge, cleanDuplicates, dropRooms, pruneGhostRooms, roomGeom, roomWalls, wallCovered, wallRooms } from "@/lib/planar";
 import type { DimSize, Unit } from "@/lib/dims";
-import { HEX_RE, MAX_ACOES, MAX_ALVOS, type Action, type Target } from "@/lib/ai/types";
+import { HEX_RE, MAX_ACOES, MAX_ALVOS, MAX_DIM, MIN_DIM, type Action, type ActionResult, type ResizeAction, type Target } from "@/lib/ai/types";
 import { applyMaterialTargets, describeCounts, normalizeMaterial, type Material } from "@/lib/material";
 import { DEFAULT_CAM2D, DEFAULT_CAM3D, d3ToPlan, planTo3d, validCam2d, validCam3d, type Cam2d, type Cam3d } from "@/lib/cam";
 
@@ -11,11 +11,13 @@ import { DEFAULT_CAM2D, DEFAULT_CAM3D, d3ToPlan, planTo3d, validCam2d, validCam3
 export type Pt = { x: number; z: number };
 // material: aparência (cor ou textura, ver lib/material.ts). `cor` (parede/item) e `pisoCor` (cômodo) são o formato
 // legado e continuam válidos: lê-se sempre via getMaterial(). Tudo opcional, então cenas antigas seguem válidas sem migração.
-export type Item = { id: string; position: [number, number, number]; locked?: boolean; cor?: string; material?: Material };
-export type Wall = { id: string; a: Pt; b: Pt; espessura: number; altura: number; roomId?: string; locked?: boolean; cor?: string; material?: Material };
+// size = [largura x, altura y, profundidade z] em cm; ausente = cubo padrão CUBE_SIZE (cenas antigas seguem válidas). position = centro.
+// hidden = oculto SÓ na renderização 3D (não desenhado, sem raycast). Na planta aparece "fantasma". Nunca entra em geometria/medidas.
+export type Item = { id: string; position: [number, number, number]; locked?: boolean; hidden?: boolean; cor?: string; material?: Material; size?: [number, number, number] };
+export type Wall = { id: string; a: Pt; b: Pt; espessura: number; altura: number; roomId?: string; locked?: boolean; hidden?: boolean; cor?: string; material?: Material };
 // Cômodo = nome, cor, vínculo de grupo (walls com roomId) e seed (ponto dentro do vão interno).
 // O piso é a face do grafo de paredes que contém o seed (lib/planar.ts).
-export type Room = { id: string; nome: string; pisoCor: string; seed: Pt; locked?: boolean; material?: Material };
+export type Room = { id: string; nome: string; pisoCor: string; seed: Pt; locked?: boolean; hidden?: boolean /* só piso (3D); as paredes têm o próprio hidden */; material?: Material };
 // Vão interno (cm): x,z = canto superior esquerdo.
 export type RoomRect = { x: number; z: number; l: number; c: number };
 export const PISOS = [
@@ -72,8 +74,170 @@ export type View = "plan" | "3d";
 export type Tool = "select" | "wall" | "room";
 
 export const CUBE_SIZE = 50;
+export const itemSize = (i: { size?: [number, number, number] }): [number, number, number] => i.size ?? [CUBE_SIZE, CUBE_SIZE, CUBE_SIZE];
 export const uid = () => Math.random().toString(36).slice(2, 9);
 export const wallLength = (w: Pick<Wall, "a" | "b">) => Math.hypot(w.b.x - w.a.x, w.b.z - w.a.z);
+
+// ---- Edições puras (usadas pela UI e pela IA): devolvem os dados novos ou o motivo da falha (sem tocar no store) ----
+type Edit = { ok: true; walls: Wall[]; rooms: Room[] } | { ok: false; reason: string };
+const failEdit = (reason: string): { ok: false; reason: string } => ({ ok: false, reason });
+
+// Edita o cômodo. Âncora = lado/centro que fica parado (padrão: topo-esquerda). l = largura (eixo x), c = comprimento (eixo z),
+// medidas internas (vão); t = espessura e h = altura das paredes exclusivas.
+// Retângulo com 4 paredes exclusivas: l/c/t reposicionam as 4 paredes (t muda as linhas de centro, não o vão).
+// Demais retângulos (paredes compartilhadas/extras): l/c usam lib/stretch.ts (resizeRoom); se não der, falha com o motivo.
+export function roomEditResult(walls: Wall[], rooms: Room[], id: string, p: { l?: number; c?: number; t?: number; h?: number }, anchor: RoomAnchor = { h: "l", v: "t" }): Edit {
+  const room = rooms.find((r) => r.id === id);
+  if (!room) return failEdit("cômodo não encontrado");
+  const ids = new Set(roomWalls(room, rooms, walls));
+  const mine = walls.filter((w) => ids.has(w.id));
+  if (!mine.length) return failEdit("cômodo sem paredes");
+  if (room.locked) return failEdit("o cômodo está travado (cadeado)");
+  const anyLocked = mine.some((w) => w.locked);
+  const g = roomGeom(room, walls, rooms);
+  const sizeEdit = p.l !== undefined || p.c !== undefined;
+  const geom = sizeEdit || p.t !== undefined;
+  const excl = new Set(mine.filter((w) => wallRooms(w.id, rooms, walls).length < 2).map((w) => w.id));
+  // medidas direto: retângulo, exatamente 4 paredes de fronteira e nenhuma compartilhada
+  if (geom && g?.rect && mine.length === 4 && excl.size === 4) {
+    if (anyLocked) return failEdit("tem parede travada (cadeado)");
+    const l = p.l ?? g.rect.l;
+    const c = p.c ?? g.rect.c;
+    if (p.t !== undefined && p.t >= Math.min(l, c)) return failEdit("a espessura das paredes não cabe nesse cômodo");
+    const fx = anchor.h === "l" ? 0 : anchor.h === "c" ? 0.5 : 1;
+    const fz = anchor.v === "t" ? 0 : anchor.v === "c" ? 0.5 : 1;
+    const x = g.rect.x + (g.rect.l - l) * fx;
+    const z = g.rect.z + (g.rect.c - c) * fz;
+    const nw = buildRoomWalls(id, { x, z, l, c }, mine.map((w) => w.id), p.t ?? mine[0].espessura, p.h ?? mine[0].altura).map((n) =>
+      mine.find((o) => o.id === n.id)?.hidden ? { ...n, hidden: true } : n, // reconstruir não pode reexibir parede oculta
+    );
+    return {
+      ok: true,
+      walls: [...walls.filter((w) => !ids.has(w.id)), ...nw],
+      rooms: rooms.map((r) => (r.id === id ? { ...r, seed: { x: x + l / 2, z: z + c / 2 } } : r)),
+    };
+  }
+  let ws = walls;
+  let rs = rooms;
+  if (sizeEdit) {
+    for (const [dim, v] of [["l", p.l], ["c", p.c]] as const) {
+      if (v === undefined || (g?.rect && Math.abs(v - g.rect[dim]) < 0.01)) continue;
+      const r = resizeRoom(ws, rs, id, dim, v, anchor);
+      if (!r.ok) return failEdit(g && !g.exact ? `${r.reason}. Pontas desalinhadas: use Alinhar pontas no painel ?` : r.reason);
+      ({ walls: ws, rooms: rs } = r);
+    }
+    if (p.h === undefined && p.t === undefined) return { ok: true, ...tidyRooms(rs, ws) };
+  }
+  if (anyLocked) return failEdit("tem parede travada (cadeado)");
+  if (!excl.size) return failEdit("todas as paredes são compartilhadas: altura e espessura valem só para as paredes exclusivas");
+  ws = ws.map((w) => (excl.has(w.id) ? { ...w, espessura: p.t ?? w.espessura, altura: p.h ?? w.altura } : w)); // só as exclusivas
+  return { ok: true, ...tidyRooms(rs, ws) };
+}
+
+// Edita uma parede: c = comprimento (stretch: o que está colado acompanha; âncora = ponta que fica parada), t, h.
+export function wallEditResult(walls: Wall[], rooms: Room[], id: string, p: { c?: number; t?: number; h?: number }, anchor: RoomAnchor = { h: "l", v: "t" }): Edit {
+  const w = walls.find((x) => x.id === id);
+  if (!w) return failEdit("parede não encontrada");
+  if (w.locked) return failEdit("a parede está travada (cadeado)");
+  let ws = walls;
+  let rs = rooms;
+  if (p.c !== undefined) {
+    const d = p.c - Math.round(wallLength(w));
+    if (Math.abs(d) >= 0.5) {
+      const axis = parallelInfo(walls, [id], 1)?.axis;
+      const ax = axis === "v" ? anchor.v : axis === "h" ? anchor.h : "l";
+      const a: Anchor = ax === "c" ? "center" : ax === "l" || ax === "t" ? "start" : "end";
+      const r = stretchWalls(ws, rs, [id], 0, a, d);
+      if (!r.ok) return failEdit(r.reason);
+      ({ walls: ws, rooms: rs } = r);
+    }
+  }
+  if (p.t !== undefined || p.h !== undefined) ws = ws.map((x) => (x.id === id ? { ...x, espessura: p.t ?? x.espessura, altura: p.h ?? x.altura } : x));
+  return { ok: true, ...tidyRooms(rs, ws) };
+}
+
+// Edita as dimensões do item (x = largura, y = altura, z = profundidade, cm). A base fica onde estava (o centro sobe/desce).
+export function itemEditResult(items: Item[], id: string, p: { x?: number; y?: number; z?: number }): { ok: true; items: Item[] } | { ok: false; reason: string } {
+  const it = items.find((i) => i.id === id);
+  if (!it) return failEdit("item não encontrado");
+  if (it.locked) return failEdit("o item está travado (cadeado)");
+  const [x, y, z] = itemSize(it);
+  const n: [number, number, number] = [p.x ?? x, p.y ?? y, p.z ?? z];
+  if (n.some((v) => !Number.isFinite(v) || v < MIN_DIM || v > MAX_DIM)) return failEdit(`as medidas precisam ficar entre ${MIN_DIM} e ${MAX_DIM} cm`);
+  const pos: [number, number, number] = [it.position[0], it.position[1] - y / 2 + n[1] / 2, it.position[2]];
+  return { ok: true, items: items.map((i) => (i.id === id ? { ...i, size: n, position: pos } : i)) };
+}
+
+const ANCHOR_H = { esq: "l", centro: "c", dir: "r" } as const;
+const ANCHOR_V = { topo: "t", centro: "c", base: "b" } as const;
+const anchorOf = (a: ResizeAction["ancora"]): RoomAnchor => ({ h: ANCHOR_H[a?.h ?? "esq"], v: ANCHOR_V[a?.v ?? "topo"] });
+// Frase para o usuário: o que ficou parado.
+function anchorText(r: RoomAnchor): string {
+  const h = r.h === "l" ? "esquerdo" : r.h === "r" ? "direito" : "";
+  const v = r.v === "t" ? "superior" : r.v === "b" ? "inferior" : "";
+  if (h && v) return `o canto ${v} ${h}`;
+  if (!h && !v) return "o centro";
+  return h ? `o lado ${h} (centro na vertical)` : `o lado ${v} (centro na horizontal)`;
+}
+const cmN = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
+
+// Aplica UMA ação redimensionar sobre os dados (puro). Devolve os dados novos (se mudou) e o resultado para o chat.
+function resizeAction(d: Data, a: ResizeAction): { d: Data; result: ActionResult } {
+  const bad = (subject: string, reason: string): { d: Data; result: ActionResult } => ({ d, result: { ok: false, motivo: `${subject}: ${reason}` } });
+  const { id, kind } = a.alvo ?? {};
+  const anchor = anchorOf(a.ancora);
+  const fixed = `Ficou parado ${anchorText(anchor)}${a.ancora ? "" : "; se preferir outro lado, é só pedir"}.`;
+  const rnd = (v: number | undefined) => (v === undefined ? undefined : Math.round(v));
+  if (kind === "room") {
+    const room = d.rooms.find((r) => r.id === id);
+    if (!room) return bad("Cômodo", "não encontrado na cena");
+    const nome = room.nome;
+    let l = rnd(a.largura);
+    let c = rnd(a.comprimento);
+    if (a.area !== undefined && (l === undefined || c === undefined)) {
+      const rect = roomGeom(room, d.walls, d.rooms)?.rect;
+      if (!rect) return bad(nome, "o piso não é um retângulo: não dá para ajustar pela área");
+      if (l !== undefined) c = Math.round((a.area * 10000) / l);
+      else if (c !== undefined) l = Math.round((a.area * 10000) / c);
+      else c = Math.round((a.area * 10000) / rect.l);
+    }
+    if ([l, c].some((v) => v !== undefined && (v < MIN_DIM || v > MAX_DIM))) return bad(nome, `a medida resultante fica fora do limite (${MIN_DIM} a ${MAX_DIM} cm)`);
+    const before = roomGeom(room, d.walls, d.rooms)?.rect;
+    if (before && a.altura === undefined && a.espessura === undefined && (l === undefined || l === Math.round(before.l)) && (c === undefined || c === Math.round(before.c))) {
+      return { d, result: { ok: true, texto: `O ${nome} já tem ${cmN(before.l)} x ${cmN(before.c)} cm (largura x comprimento); nada mudou.` } };
+    }
+    const r = roomEditResult(d.walls, d.rooms, id, { l, c, t: rnd(a.espessura), h: rnd(a.altura) }, anchor);
+    if (!r.ok) return bad(nome, r.reason);
+    const nd = { ...d, walls: r.walls, rooms: r.rooms };
+    const rect = roomGeom(room, nd.walls, nd.rooms)?.rect;
+    const parts: string[] = [];
+    if ((l !== undefined || c !== undefined) && rect) parts.push(`para ${cmN(rect.l)} x ${cmN(rect.c)} cm (largura x comprimento internos)`);
+    else if (l !== undefined || c !== undefined) parts.push("as medidas");
+    if (a.altura !== undefined) parts.push(`altura das paredes ${cmN(a.altura)} cm`);
+    if (a.espessura !== undefined) parts.push(`espessura das paredes ${cmN(a.espessura)} cm`);
+    const moved = l !== undefined || c !== undefined;
+    return { d: nd, result: { ok: true, texto: `Redimensionei o ${nome} ${parts.join(", ")}.${moved ? ` ${fixed}` : ""}` } };
+  }
+  if (kind === "wall") {
+    if (!d.walls.some((w) => w.id === id)) return bad("Parede", "não encontrada na cena");
+    const r = wallEditResult(d.walls, d.rooms, id, { c: rnd(a.comprimento), t: rnd(a.espessura), h: rnd(a.altura) }, anchor);
+    if (!r.ok) return bad("A parede", r.reason);
+    const w = r.walls.find((x) => x.id === id);
+    const parts: string[] = [];
+    if (a.comprimento !== undefined && w) parts.push(`comprimento ${cmN(wallLength(w))} cm`);
+    if (a.altura !== undefined) parts.push(`altura ${cmN(a.altura)} cm`);
+    if (a.espessura !== undefined) parts.push(`espessura ${cmN(a.espessura)} cm`);
+    return { d: { ...d, walls: r.walls, rooms: r.rooms }, result: { ok: true, texto: `Ajustei a parede: ${parts.join(", ")}.${a.comprimento !== undefined ? ` ${fixed}` : ""}` } };
+  }
+  if (kind === "item") {
+    const r = itemEditResult(d.items, id, { x: a.largura, y: a.altura, z: a.comprimento });
+    if (!r.ok) return bad("O item", r.reason);
+    const it = r.items.find((i) => i.id === id)!;
+    const [x, y, z] = itemSize(it);
+    return { d: { ...d, items: r.items }, result: { ok: true, texto: `Redimensionei o item: largura ${cmN(x)}, profundidade ${cmN(z)}, altura ${cmN(y)} cm.` } };
+  }
+  return bad("Ação", "alvo desconhecido");
+}
 
 type State = {
   items: Item[];
@@ -111,6 +275,9 @@ type State = {
   toggleSelect: (sel: Sel) => void;
   removeSelected: () => void;
   toggleLock: () => void;
+  toggleHidden: () => void; // olho da seleção: todos ocultos -> mostra; senão oculta todos (1 passo de undo)
+  toggleRoomWalls: (roomId: string) => void; // oculta/mostra as paredes EXCLUSIVAS do cômodo (1 passo)
+  showAll: () => void; // reexibe tudo (1 passo)
   moveGroup: (snap: Snap, dx: number, dz: number) => void;
   setDragging: (v: boolean) => void;
   setView: (v: View) => void;
@@ -133,9 +300,11 @@ type State = {
   stretchSelected: (length: number, anchor: Anchor) => void;
   // Aplica/remove material (null) da seleção atual (UI manual). Cadeado não impede: protege geometria, não aparência. 1 passo de undo.
   setMaterial: (material: Material | null) => void;
-  // Aplica ações vindas da IA (dados). Revalida tipo, hex e ids existentes; o que não existe é ignorado com notice.
-  // Tudo em um único set = 1 passo de undo. Devolve o resumo para o chat (ou null se nada mudou).
-  applyAiActions: (actions: Action[]) => string | null;
+  // Aplica ações vindas da IA (dados). Revalida tipo, hex, medidas e ids existentes. As ações rodam em sequência sobre
+  // uma cópia e o lote todo é gravado em um único set = 1 passo de undo (Ctrl+Z desfaz tudo). Falha de uma ação não
+  // impede as outras. Devolve um resultado por ação (mesma ordem), para o chat mostrar o que foi feito e o que falhou.
+  applyAiActions: (actions: Action[]) => ActionResult[];
+  setItemSize: (id: string, p: { x?: number; y?: number; z?: number }) => void; // dimensões do item (UI); 1 passo de undo
 };
 
 // Estado do cadeado da seleção: todos travados / nenhum / misto.
@@ -147,6 +316,52 @@ export function lockState(s: { items: Item[]; walls: Wall[]; rooms: Room[]; sele
     if (o?.locked) n++;
   }
   return n === 0 ? "none" : n === s.selected.length ? "all" : "mixed";
+}
+
+// Estado do olho da seleção: cômodo conta o próprio hidden (piso), não o das paredes.
+export function hiddenState(s: { items: Item[]; walls: Wall[]; rooms: Room[]; selected: Sel[] }): "all" | "none" | "mixed" {
+  if (!s.selected.length) return "none";
+  let n = 0;
+  for (const x of s.selected) {
+    const o = (x.kind === "item" ? s.items : x.kind === "wall" ? s.walls : s.rooms).find((o) => o.id === x.id);
+    if (o?.hidden) n++;
+  }
+  return n === 0 ? "none" : n === s.selected.length ? "all" : "mixed";
+}
+export const hiddenCount = (s: { items: Item[]; walls: Wall[]; rooms: Room[] }) =>
+  s.items.filter((o) => o.hidden).length + s.walls.filter((o) => o.hidden).length + s.rooms.filter((o) => o.hidden).length;
+
+// Edições puras de visibilidade (sem tocar na geometria). flag undefined = remove o campo (JSON limpo).
+const setHid = <T extends { id: string; hidden?: boolean }>(arr: T[], ids: Set<string>, v: boolean): T[] =>
+  arr.map((o) => {
+    if (!ids.has(o.id) || !!o.hidden === v) return o;
+    if (v) return { ...o, hidden: true };
+    const { hidden: _h, ...rest } = o;
+    void _h;
+    return rest as T;
+  });
+export function toggleHiddenData(s: Data & { selected: Sel[] }): Data {
+  if (!s.selected.length) return data(s);
+  const v = hiddenState(s) !== "all";
+  const ids = new Set(s.selected.map((x) => x.id));
+  return { items: setHid(s.items, ids, v), walls: setHid(s.walls, ids, v), rooms: setHid(s.rooms, ids, v) };
+}
+// Paredes exclusivas (1 só cômodo dono) do cômodo. Compartilhadas ficam de fora: cercam outro cômodo, o usuário oculta à mão.
+export function roomExclusiveWalls(d: Data, roomId: string): Wall[] {
+  const room = d.rooms.find((r) => r.id === roomId);
+  if (!room) return [];
+  const ids = new Set(roomWalls(room, d.rooms, d.walls));
+  return d.walls.filter((w) => ids.has(w.id) && wallRooms(w.id, d.rooms, d.walls).length < 2);
+}
+export function toggleRoomWallsData(d: Data, roomId: string): Data {
+  const ex = roomExclusiveWalls(d, roomId);
+  if (!ex.length) return d;
+  const v = !ex.every((w) => w.hidden);
+  return { ...d, walls: setHid(d.walls, new Set(ex.map((w) => w.id)), v) };
+}
+export function showAllData(d: Data): Data {
+  const all = (arr: { id: string }[]) => new Set(arr.map((o) => o.id));
+  return { items: setHid(d.items, all(d.items), false), walls: setHid(d.walls, all(d.walls), false), rooms: setHid(d.rooms, all(d.rooms), false) };
 }
 
 // Ponte com a cena: lê a câmera atual (refs do three) e informa a altura do canvas (px).
@@ -259,6 +474,14 @@ export const useScene = create<State>()(
             rooms: s.rooms.map((r) => (ids.has(r.id) ? { ...r, locked: flag } : r)),
           };
         }),
+      // Olho: aparência, não geometria. Cadeado não impede. Cômodo oculta só o piso (as paredes têm o próprio olho).
+      toggleHidden: () => set((s) => (s.selected.length ? toggleHiddenData(s) : {})),
+      toggleRoomWalls: (roomId) =>
+        set((s) => {
+          const r = toggleRoomWallsData(s, roomId);
+          return r.walls === s.walls ? {} : { walls: r.walls };
+        }),
+      showAll: () => set((s) => showAllData(s)),
       moveGroup: (snap, dx, dz) =>
         set((s) => ({
           walls: s.walls.map((w) => {
@@ -327,54 +550,12 @@ export const useScene = create<State>()(
             return "pisoCor" in patch ? { ...rest, ...patch } : { ...r, ...patch };
           }),
         })),
-      // Edita o cômodo em 1 passo (1 undo). Âncora = lado/centro que fica parado (padrão: topo-esquerda).
-      // Retângulo com 4 paredes exclusivas: l/c/t reposicionam as 4 paredes (t muda as linhas de centro, não o vão).
-      // Demais retângulos (paredes compartilhadas/extras): l/c usam lib/stretch.ts (resizeRoom); se não der, só aviso.
-      // Altura/espessura valem para as paredes exclusivas. Cômodo travado: nada muda.
+      // Edita o cômodo em 1 passo (1 undo); regras em roomEditResult. Falha = só aviso (notice).
       editRoom: (id, p, anchor = { h: "l", v: "t" }) =>
         set((s) => {
-          const room = s.rooms.find((r) => r.id === id);
-          const ids = new Set(room ? roomWalls(room, s.rooms, s.walls) : []);
-          const mine = s.walls.filter((w) => ids.has(w.id));
-          if (!room || !mine.length || room.locked) return {};
-          const anyLocked = mine.some((w) => w.locked);
-          const g = roomGeom(room, s.walls, s.rooms);
-          const sizeEdit = p.l !== undefined || p.c !== undefined;
-          const geom = sizeEdit || p.t !== undefined;
-          const excl = new Set(mine.filter((w) => wallRooms(w.id, s.rooms, s.walls).length < 2).map((w) => w.id));
-          const notice = (text: string) => ({ notice: { text, k: (s.notice?.k ?? 0) + 1 } });
-          // medidas direto: retângulo, exatamente 4 paredes de fronteira e nenhuma compartilhada
-          if (geom && g?.rect && mine.length === 4 && excl.size === 4) {
-            if (anyLocked) return {};
-            const l = p.l ?? g.rect.l;
-            const c = p.c ?? g.rect.c;
-            const fx = anchor.h === "l" ? 0 : anchor.h === "c" ? 0.5 : 1;
-            const fz = anchor.v === "t" ? 0 : anchor.v === "c" ? 0.5 : 1;
-            const x = g.rect.x + (g.rect.l - l) * fx;
-            const z = g.rect.z + (g.rect.c - c) * fz;
-            const nw = buildRoomWalls(id, { x, z, l, c }, mine.map((w) => w.id), p.t ?? mine[0].espessura, p.h ?? mine[0].altura);
-            return {
-              walls: [...s.walls.filter((w) => !ids.has(w.id)), ...nw],
-              rooms: s.rooms.map((r) => (r.id === id ? { ...r, seed: { x: x + l / 2, z: z + c / 2 } } : r)),
-            };
-          }
-          let walls = s.walls;
-          let rooms = s.rooms;
-          if (sizeEdit) {
-            for (const [dim, v] of [["l", p.l], ["c", p.c]] as const) {
-              if (v === undefined || (g?.rect && Math.abs(v - g.rect[dim]) < 0.01)) continue;
-              const r = resizeRoom(walls, rooms, id, dim, v, anchor);
-              if (!r.ok) return notice(g && !g.exact ? `${r.reason}. Pontas desalinhadas: use Alinhar pontas no painel ?` : r.reason);
-              ({ walls, rooms } = r);
-            }
-            return tidyRooms(rooms, walls);
-          }
-          if (anyLocked) return {};
-          return {
-            walls: s.walls.map((w) =>
-              excl.has(w.id) ? { ...w, espessura: p.t ?? w.espessura, altura: p.h ?? w.altura } : w, // só as exclusivas
-            ),
-          };
+          const r = roomEditResult(s.walls, s.rooms, id, p, anchor);
+          if (!r.ok) return { notice: { text: r.reason.charAt(0).toUpperCase() + r.reason.slice(1), k: (s.notice?.k ?? 0) + 1 } };
+          return { walls: r.walls, rooms: r.rooms };
         }),
       // Remove o cômodo, o piso e as paredes exclusivas dele; as compartilhadas ficam (cercam outro cômodo).
       removeRoom: (id) =>
@@ -441,27 +622,39 @@ export const useScene = create<State>()(
         const r = applyMaterialTargets(s, targets, m, PISOS[0].cor);
         set({ items: r.items, walls: r.walls, rooms: r.rooms });
       },
+      setItemSize: (id, p) =>
+        set((s) => {
+          const r = itemEditResult(s.items, id, p);
+          return r.ok ? { items: r.items } : { notice: { text: r.reason.charAt(0).toUpperCase() + r.reason.slice(1), k: (s.notice?.k ?? 0) + 1 } };
+        }),
       applyAiActions: (actions) => {
         const s = useScene.getState();
-        let d = { items: s.items, walls: s.walls, rooms: s.rooms };
-        const parts: string[] = [];
-        let ignored = 0;
+        let d: Data = { items: s.items, walls: s.walls, rooms: s.rooms };
+        const results: ActionResult[] = [];
         for (const a of actions.slice(0, MAX_ACOES)) {
+          if (a && a.type === "redimensionar" && a.alvo && typeof a.alvo.id === "string") {
+            const r = resizeAction(d, a);
+            d = r.d;
+            results.push(r.result);
+            continue;
+          }
           const m = a && a.type === "aplicar_material" ? normalizeMaterial(a.material) : null;
-          if (!m || !Array.isArray(a.alvos)) {
-            ignored++;
+          if (!m || !a || a.type !== "aplicar_material" || !Array.isArray(a.alvos)) {
+            results.push({ ok: false, motivo: "ação desconhecida ou inválida" });
             continue;
           }
           // ids revalidados: applyMaterialTargets só toca no que existe (o resto conta como ignorado)
           const r = applyMaterialTargets(d, a.alvos.slice(0, MAX_ALVOS), m, PISOS[0].cor);
-          ignored += r.ignored;
           d = { items: r.items, walls: r.walls, rooms: r.rooms };
           const what = describeCounts(r.counts);
-          if (what) parts.push(`Apliquei ${m.tipo === "cor" ? `cor ${m.cor}` : "textura"} em ${what}`);
+          results.push(
+            what
+              ? { ok: true, texto: `Apliquei ${m.tipo === "cor" ? `cor ${m.cor}` : "textura"} em ${what}${r.ignored ? ` (${r.ignored} alvo(s) não encontrado(s))` : ""}.` }
+              : { ok: false, motivo: "alvo não encontrado na cena" },
+          );
         }
-        if (parts.length) set(d); // 1 set = 1 passo de undo
-        if (ignored) s.setNotice(`IA: ${ignored} alvo(s)/ação(ões) ignorado(s) (inexistente ou inválido)`);
-        return parts.length ? parts.join("; ") + (ignored ? ` (${ignored} ignorado(s))` : "") : null;
+        if (d.items !== s.items || d.walls !== s.walls || d.rooms !== s.rooms) set(d); // 1 set = 1 passo de undo
+        return results;
       },
       removeWall: (id) =>
         set((s) => {
@@ -517,20 +710,27 @@ function parseScene(raw: unknown): Partial<State> | string {
   for (const r of rooms as Room[])
     if (!r || !str(r.id) || !uniq(r.id) || typeof r.nome !== "string" || typeof r.pisoCor !== "string" || !pt(r.seed)) return "Cômodo inválido";
   // cor e material são opcionais: inválidos são descartados (a cena continua carregando); material é normalizado
-  const okLook = <T extends { cor?: string; material?: Material }>(o: T): T => {
-    const { cor, material, ...rest } = o;
+  const okLook = <T extends { cor?: string; material?: Material; hidden?: boolean }>(o: T): T => {
+    const { cor, material, hidden, ...rest } = o;
     const out: Record<string, unknown> = rest;
+    if (hidden === true) out.hidden = true; // opcional: qualquer outro valor é descartado
     if (typeof cor === "string" && HEX_RE.test(cor)) out.cor = cor;
     const m = normalizeMaterial(material);
     if (m) out.material = m;
     return out as T;
   };
   const okRoom = (r: Room): Room => {
-    const { material, ...rest } = r;
+    const { material, hidden, ...rest } = r;
     const m = normalizeMaterial(material);
-    return m ? { ...rest, material: m } : rest;
+    const o: Room = m ? { ...rest, material: m } : rest;
+    return hidden === true ? { ...o, hidden: true } : o;
   };
-  const out: Partial<State> = { items: (items as Item[]).map(okLook), walls: (walls as Wall[]).map(okLook), rooms: (rooms as Room[]).map(okRoom) };
+  // size do item (opcional): inválido é descartado (volta ao cubo padrão)
+  const okItem = (i: Item): Item => {
+    const { size, ...rest } = okLook(i);
+    return Array.isArray(size) && size.length === 3 && size.every((v) => num(v) && v >= MIN_DIM && v <= MAX_DIM) ? { ...rest, size: size as [number, number, number] } : rest;
+  };
+  const out: Partial<State> = { items: (items as Item[]).map(okItem), walls: (walls as Wall[]).map(okLook), rooms: (rooms as Room[]).map(okRoom) };
   if (num(st.gridSnap) && st.gridSnap > 0) out.gridSnap = st.gridSnap;
   if (st.unit === "cm" || st.unit === "m") out.unit = st.unit;
   if (typeof st.showDims === "boolean") out.showDims = st.showDims;

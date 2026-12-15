@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Grid, Html, Line, OrbitControls, OrthographicCamera, PerspectiveCamera } from "@react-three/drei";
 import { DoubleSide, MOUSE, Plane, Raycaster, Shape, Vector2, Vector3 } from "three";
-import { CUBE_SIZE, commitCam, groupSnapshot, registerCam, snapEmpty, useScene, wallLength, type Pt, type Room, type Sel, type Snap, type Wall } from "@/store/useScene";
+import { commitCam, groupSnapshot, itemSize, registerCam, snapEmpty, useScene, wallLength, type Pt, type Room, type Sel, type Snap, type Wall } from "@/store/useScene";
 import { fmtN, m2, pointInPoly, roomBox, roomGeom, roomWalls, wallPolys, wallRooms, type WallPoly } from "@/lib/planar";
 import { roomOuterBox, summarize, summaryLines, wallMeasure, type Box } from "@/lib/measure";
 import { chains, DIM_SIZES, fmtDim, outerBox, segments, totalOf } from "@/lib/dims";
@@ -233,11 +233,11 @@ function distSeg(p: Pt, a: Pt, b: Pt) {
 function inRect(a: Pt, b: Pt): Sel[] {
   const st = useScene.getState();
   const r: Rect = { x0: Math.min(a.x, b.x), x1: Math.max(a.x, b.x), z0: Math.min(a.z, b.z), z1: Math.max(a.z, b.z) };
-  const h = CUBE_SIZE / 2;
   const out: Sel[] = [];
   for (const i of st.items) {
     const [x, , z] = i.position;
-    if (x + h >= r.x0 && x - h <= r.x1 && z + h >= r.z0 && z - h <= r.z1) out.push({ id: i.id, kind: "item" });
+    const [sx, , sz] = itemSize(i);
+    if (x + sx / 2 >= r.x0 && x - sx / 2 <= r.x1 && z + sz / 2 >= r.z0 && z - sz / 2 <= r.z1) out.push({ id: i.id, kind: "item" });
   }
   for (const w of st.walls) if (segHitsRect(w.a, w.b, r)) out.push({ id: w.id, kind: "wall" });
   for (const m of st.rooms) {
@@ -249,8 +249,10 @@ function inRect(a: Pt, b: Pt): Sel[] {
 // Ctrl+clique na planta: item > parede > cômodo sob o ponto.
 function hitAt(p: Pt): Sel | null {
   const st = useScene.getState();
-  const h = CUBE_SIZE / 2;
-  const i = st.items.find((i) => Math.abs(p.x - i.position[0]) <= h && Math.abs(p.z - i.position[2]) <= h);
+  const i = st.items.find((i) => {
+    const [sx, , sz] = itemSize(i);
+    return Math.abs(p.x - i.position[0]) <= sx / 2 && Math.abs(p.z - i.position[2]) <= sz / 2;
+  });
   if (i) return { id: i.id, kind: "item" };
   const w = st.walls.find((w) => distSeg(p, w.a, w.b) <= Math.max(w.espessura / 2, 6 / st.zoom));
   if (w) return { id: w.id, kind: "wall" };
@@ -265,6 +267,7 @@ function WallMesh({ wall, poly, preview }: { wall: Wall; poly?: { poly: Pt[]; ex
   const selected = useScene((s) => s.selected.some((x) => x.id === wall.id) || wallInSelectedRoom(s, wall.id));
   const roomLocked = useScene((s) => wallRooms(wall.id, s.rooms, s.walls).some((id) => !!s.rooms.find((r) => r.id === id)?.locked));
   const tool = useScene((s) => s.tool);
+  const view = useScene((s) => s.view);
   const { altura } = wall;
   const wp = poly ?? wallPolys([wall]).get(wall.id);
   // Contorno com cantos fechados (mitra/extensão) extrudado em y. Shape em (x,-z) + rotação -90° em X.
@@ -275,6 +278,27 @@ function WallMesh({ wall, poly, preview }: { wall: Wall; poly?: { poly: Pt[]; ex
   const look = useSurfaceLook(getMaterial(wall));
   if (!shape || !(wallLength(wall) > 0)) return null;
   const mid: [number, number, number] = [(wall.a.x + wall.b.x) / 2, altura + 10, (wall.a.z + wall.b.z) / 2];
+  // Oculta: some do 3D (sem desenho e sem raycast). Na planta vira fantasma (translúcida + contorno tracejado) e segue selecionável.
+  if (wall.hidden && !preview) {
+    if (view !== "plan" || !wp) return null;
+    const y = altura + 0.5;
+    const pts = [...wp.poly, wp.poly[0]].map((p) => [p.x, y + 0.5, p.z] as [number, number, number]);
+    return (
+      <>
+        {wall.locked && !roomLocked && <LockBadge at={mid} />}
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, y, 0]}
+          onPointerDown={tool !== "select" ? undefined : (e) => { if (e.button === 0) press({ id: wall.id, kind: "wall" }, e, true); }}
+          raycast={tool !== "select" ? () => null : undefined}
+        >
+          <shapeGeometry args={[shape]} />
+          <meshBasicMaterial color={selected ? "#f59e0b" : "#9ca3af"} transparent opacity={selected ? 0.35 : 0.18} depthWrite={false} side={DoubleSide} />
+        </mesh>
+        <Line points={pts} color={selected ? "#d97706" : "#6b7280"} lineWidth={1.5} dashed dashSize={12} gapSize={8} raycast={() => null} />
+      </>
+    );
+  }
   return (
     <>
     {wall.locked && !roomLocked && !preview && <LockBadge at={mid} />}
@@ -386,13 +410,14 @@ function SelectionLabels({ polys }: { polys: Map<string, WallPoly> }) {
   );
   if (m.kind === "item") {
     const [x, , z] = m.i.position;
-    const t = CUBE_SIZE;
-    const h = t / 2;
+    const [tx, ty, tz] = itemSize(m.i);
+    const hx = tx / 2;
+    const hz = tz / 2;
     return (
       <>
-        {dim("t", { x: x - h, z: z - h }, { x: x + h, z: z - h }, { x: 0, z: -1 }, fmtDim(t, unit, false))}
-        {dim("l", { x: x - h, z: z - h }, { x: x - h, z: z + h }, { x: -1, z: 0 }, fmtDim(t, unit, false))}
-        <SelLabel at={[x + h + (sz.sel + 100) / zoom, 60, z]} main={`A ${f(t)}`} subs={[`L ${f(t)} · P ${f(t)}`, `centro x ${fmtN(x)}, z ${fmtN(z)} cm`]} />
+        {dim("t", { x: x - hx, z: z - hz }, { x: x + hx, z: z - hz }, { x: 0, z: -1 }, fmtDim(tx, unit, false))}
+        {dim("l", { x: x - hx, z: z - hz }, { x: x - hx, z: z + hz }, { x: -1, z: 0 }, fmtDim(tz, unit, false))}
+        <SelLabel at={[x + hx + (sz.sel + 100) / zoom, 60, z]} main={`A ${f(ty)}`} subs={[`L ${f(tx)} · P ${f(tz)}`, `centro x ${fmtN(x)}, z ${fmtN(z)} cm`]} />
       </>
     );
   }
@@ -659,6 +684,7 @@ function RoomMesh({ room }: { room: Room }) {
     );
   }
   const { rect, label } = g;
+  if (room.hidden && view !== "plan") return null; // piso oculto no 3D (as paredes seguem); na planta continua, mais claro
   return (
     <>
       <mesh
@@ -677,7 +703,7 @@ function RoomMesh({ room }: { room: Room }) {
       >
         <shapeGeometry args={[shape]} />
         {/* translúcido e sem depthWrite: o grid (y=0) continua visível por baixo */}
-        <meshBasicMaterial key={floor.map ? "tex" : "flat"} map={floor.map} color={floor.color ?? room.pisoCor} transparent opacity={0.75} depthWrite={false} side={DoubleSide} />
+        <meshBasicMaterial key={floor.map ? "tex" : "flat"} map={floor.map} color={floor.color ?? room.pisoCor} transparent opacity={room.hidden ? 0.3 : 0.75} depthWrite={false} side={DoubleSide} />
       </mesh>
       {room.locked && <LockBadge at={[label.x, view === "plan" ? 2 : 10, label.z + (view === "plan" ? 30 : 0)]} />}
       {view === "plan" && !outsideCard && (
@@ -694,6 +720,7 @@ function RoomMesh({ room }: { room: Room }) {
               <div className="font-bold">
                 {room.nome} ({m2(g.area)} m²)
               </div>
+              {room.hidden && <div className="text-[11px] text-gray-600">piso oculto no 3D</div>}
               <div className="text-[11px] text-gray-700">
                 {rect ? `${fmtDim(rect.l, unit, false)} x ${fmtDim(rect.c, unit)}` : `perímetro ${fmtDim(g.perimeter, unit)}`}
               </div>
@@ -705,14 +732,37 @@ function RoomMesh({ room }: { room: Room }) {
   );
 }
 
-function Cube({ id, position, locked, cor, material }: { id: string; position: [number, number, number]; locked?: boolean; cor?: string; material?: Material }) {
-  const look = useSurfaceLook(getMaterial({ cor, material }), CUBE_SIZE);
+function Cube({ id, position, locked, hidden, cor, material, size }: { id: string; position: [number, number, number]; locked?: boolean; hidden?: boolean; cor?: string; material?: Material; size?: [number, number, number] }) {
+  const [sx, sy, sz] = itemSize({ size });
+  const look = useSurfaceLook(getMaterial({ cor, material }), sx);
   const selected = useScene((s) => s.selected.some((x) => x.id === id));
   const tool = useScene((s) => s.tool);
   const [hover, setHover] = useState(false);
+  const view = useScene((s) => s.view);
+  if (hidden) {
+    // fantasma só na planta (selecionável); no 3D não é desenhado nem recebe raycast
+    if (view !== "plan") return null;
+    const top = position[1] + sy / 2 + 1;
+    const [hx, hz] = [sx / 2, sz / 2];
+    const pts = [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz], [-hx, -hz]].map(([dx, dz]) => [position[0] + dx, top, position[2] + dz] as [number, number, number]);
+    return (
+      <>
+        {locked && <LockBadge at={[position[0], position[1] + sy / 2 + 12, position[2]]} />}
+        <mesh
+          position={position}
+          onPointerDown={tool !== "select" ? undefined : (e) => { if (e.button === 0) press({ id, kind: "item" }, e, true); }}
+          raycast={tool !== "select" ? () => null : undefined}
+        >
+          <boxGeometry args={[sx, sy, sz]} />
+          <meshBasicMaterial color={selected ? "#f59e0b" : "#9ca3af"} transparent opacity={selected ? 0.35 : 0.18} depthWrite={false} />
+        </mesh>
+        <Line points={pts} color={selected ? "#d97706" : "#6b7280"} lineWidth={1.5} dashed dashSize={8} gapSize={6} raycast={() => null} />
+      </>
+    );
+  }
   return (
     <>
-    {locked && <LockBadge at={[position[0], position[1] + CUBE_SIZE / 2 + 12, position[2]]} />}
+    {locked && <LockBadge at={[position[0], position[1] + sy / 2 + 12, position[2]]} />}
     <mesh
       position={position}
       onPointerDown={
@@ -725,7 +775,7 @@ function Cube({ id, position, locked, cor, material }: { id: string; position: [
       onPointerOver={() => setHover(true)}
       onPointerOut={() => setHover(false)}
     >
-      <boxGeometry args={[CUBE_SIZE, CUBE_SIZE, CUBE_SIZE]} />
+      <boxGeometry args={[sx, sy, sz]} />
       <meshStandardMaterial key={look.map ? "tex" : "flat"} map={look.map} color={look.color ? (selected ? tint(look.color) : hover ? tint(look.color, 0.25, "#60a5fa") : look.color) : selected ? "#f59e0b" : hover ? "#60a5fa" : "#3b82f6"} />
     </mesh>
     </>
@@ -1003,6 +1053,8 @@ export default function Scene() {
           st.setView(st.view === "plan" ? "3d" : "plan");
         } else if (k === "l") {
           if (st.selected.length) st.toggleLock();
+        } else if (k === "h") {
+          if (st.selected.length) st.toggleHidden();
         } else if (k === "m") {
           st.toggleDims();
         } else if (k === "f") {
